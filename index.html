@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
@@ -2515,8 +2515,8 @@ body::before {
     font-size: 14px !important;
   }
 
-  /* 第二層：三顆功能按鍵平均排列 */
-  #header-cloud-badge, .cloud-sync-badge {
+  /* 第二層：三顆功能按鍵平均排列（試算表已連線固定移至最末位） */
+  #header-register-btn, .header-register-btn {
     order: 2;
     flex: 1 1 0;
     min-width: 0;
@@ -2526,20 +2526,20 @@ body::before {
     text-align: center;
   }
 
-  #header-register-btn, .header-register-btn {
+  #sound-toggle-btn {
     order: 3;
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 0 0 auto;
+    min-width: 65px;
     padding: 6px 8px !important;
     font-size: 11px !important;
     justify-content: center;
     text-align: center;
   }
 
-  #sound-toggle-btn {
+  #header-cloud-badge, .cloud-sync-badge {
     order: 4;
-    flex: 0 0 auto;
-    min-width: 65px;
+    flex: 1 1 0;
+    min-width: 0;
     padding: 6px 8px !important;
     font-size: 11px !important;
     justify-content: center;
@@ -2589,6 +2589,220 @@ body::before {
   }
 }
 
+/* ========================================================================
+   學生名單快速登入與新增名單彈窗 (Student Roster & Registration Modal)
+   ======================================================================== */
+.roster-modal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 5px;
+  background: var(--peach-light);
+  border-radius: 16px;
+}
+
+.roster-tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-subtle);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.roster-tab-btn:hover {
+  color: var(--sakura-pink);
+}
+
+.roster-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--sakura-pink);
+  box-shadow: 0 4px 12px rgba(255, 117, 143, 0.2);
+}
+
+.roster-filter-bar {
+  margin-bottom: 12px;
+}
+
+.roster-grade-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.roster-grade-pill {
+  border: 1.5px solid var(--peach-pink);
+  background: #FFFFFF;
+  color: var(--text-dark);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.roster-grade-pill:hover {
+  border-color: var(--sakura-pink);
+  color: var(--sakura-pink);
+}
+
+.roster-grade-pill.active {
+  background: linear-gradient(135deg, var(--sakura-pink), #FF9AA2);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(255, 117, 143, 0.3);
+}
+
+.roster-student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  max-height: 330px;
+  overflow-y: auto;
+  padding: 4px 2px 8px;
+}
+
+.roster-student-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 12px;
+  background: #FFFFFF;
+  border: 2px solid var(--peach-light);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: left;
+  position: relative;
+}
+
+.roster-student-card:hover {
+  border-color: var(--sakura-pink);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 117, 143, 0.2);
+}
+
+.roster-student-card.is-current {
+  background: linear-gradient(135deg, #FFF0F3 0%, #FFF8F0 100%);
+  border-color: var(--sakura-pink);
+  box-shadow: 0 4px 12px rgba(255, 117, 143, 0.25);
+}
+
+.roster-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.roster-card-class-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--lavender-violet);
+  background: rgba(157, 78, 221, 0.1);
+  padding: 2px 7px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.roster-card-egg {
+  font-size: 15px;
+}
+
+.roster-card-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.roster-card-seat {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-subtle);
+}
+
+.roster-card-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.roster-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+.roster-bottom-tip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--peach-pink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-subtle);
+  font-weight: 700;
+}
+
+/* ========================================================================
+   管理者密碼設定專區 (僅校長、學輔主任、生教組長可更改)
+   ======================================================================== */
+.admin-passcode-security-bar {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #F8F5FF 0%, #FFF5F8 100%);
+  border: 1.5px solid rgba(157, 78, 221, 0.25);
+}
+
+.admin-passcode-security-bar.is-locked {
+  background: #F9F7F7;
+  border-color: #E5DDDD;
+}
+
+.passcode-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.passcode-perm-status {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--lavender-violet);
+}
+
+.admin-passcode-security-bar.is-locked .passcode-perm-status {
+  color: var(--text-subtle);
+}
+
+@media (max-width: 640px) {
+  .roster-student-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-height: 280px;
+  }
+  .roster-tab-btn {
+    font-size: 12px;
+    padding: 8px 8px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2617,14 +2831,8 @@ body::before {
       </div>
 
       <div class="header-actions">
-        <!-- 雲端試算表連線狀態膠囊 -->
-        <div class="cloud-sync-badge" id="header-cloud-badge" title="Google 試算表雲端同步狀態 (點擊可檢視或設定)">
-          <span id="cloud-badge-icon">☁️</span>
-          <span id="cloud-badge-text">本機模式</span>
-        </div>
-
-        <!-- 新使用者註冊欄位按鈕 -->
-        <button class="cute-btn cute-btn-primary" id="header-register-btn" title="新同學或新老師？點擊快速註冊新帳號！">
+        <!-- 學生名單與新使用者註冊按鈕 -->
+        <button class="cute-btn cute-btn-primary" id="header-register-btn" title="點擊從已建置學生名單選擇登入，或新增名單！">
           <span>✨</span> 新使用者註冊
         </button>
 
@@ -2632,8 +2840,8 @@ body::before {
         <div class="current-user-pill" id="header-user-pill" title="點擊切換或綜整管理帳號">
           <div class="user-avatar-tag" id="header-user-avatar">🔥</div>
           <div class="user-info-text">
-            <span class="user-name-title" id="header-user-name">晴晴</span>
-            <span class="user-egg-badge"><span id="header-user-class">六年一班</span> · <span id="header-user-egg-badge">🔥 美德之火</span></span>
+            <span class="user-name-title" id="header-user-name">連兆玄</span>
+            <span class="user-egg-badge"><span id="header-user-class">一年甲班</span> · <span id="header-user-egg-badge">🔥 美德之火</span></span>
           </div>
           <span style="font-size: 12px; color: var(--sakura-pink);">▼</span>
         </div>
@@ -2642,6 +2850,12 @@ body::before {
         <button class="cute-btn cute-btn-outline" id="sound-toggle-btn" title="切換音效">
           🔔 音效開
         </button>
+
+        <!-- 雲端試算表連線狀態膠囊 (置於版頭最末位) -->
+        <div class="cloud-sync-badge" id="header-cloud-badge" title="Google 試算表雲端同步狀態 (點擊可檢視或設定)">
+          <span id="cloud-badge-icon">☁️</span>
+          <span id="cloud-badge-text">本機模式</span>
+        </div>
       </div>
     </header>
 
@@ -2675,18 +2889,18 @@ body::before {
         <div class="pet-stage-card">
           <div class="pet-stage-header">
             <span class="pet-element-tag" id="pet-element-tag">🔥 美德之火</span>
-            <span class="pet-stage-badge" id="pet-stage-badge">幼年期 (第 2 階)</span>
+            <span class="pet-stage-badge" id="pet-stage-badge">蛋期 (第 0 階)</span>
           </div>
 
           <div class="pet-stage-name-box">
             <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <h2 id="pet-display-name">熔岩獸</h2>
+              <h2 id="pet-display-name">美德-烈焰蛋</h2>
               <button class="cute-btn cute-btn-outline" id="btn-open-pet-picker" style="padding: 4px 10px; font-size: 12px; border-radius: var(--radius-pill);" title="點擊自行選擇神寵角色與系別">
                 <span>🎨</span> 更換神寵角色
               </button>
             </div>
             <p id="pet-display-desc" style="font-size: 13px; color: var(--text-subtle); margin-top: 4px;">
-              腳踩軟綿綿的熔岩棉花掌，跑動時會撲哧撲哧冒出橘紅色愛心小煙圈。
+              散發溫暖粉紅微光的暖呼呼寶貝蛋，裡面好像有小傢伙在開心地跳動。
             </p>
           </div>
 
@@ -2701,14 +2915,14 @@ body::before {
           <!-- 成長 EXP 進度條與每週 12 EXP 保護 -->
           <div class="pet-exp-tracker-box">
             <div class="exp-tracker-header">
-              <span>🌟 成長累積：<strong id="pet-exp-current" style="color: var(--sakura-pink);">28 EXP</strong></span>
-              <span id="pet-exp-next" style="color: var(--text-subtle);">距離下階段還差 32 EXP</span>
+              <span>🌟 成長累積：<strong id="pet-exp-current" style="color: var(--sakura-pink);">0 EXP</strong></span>
+              <span id="pet-exp-next" style="color: var(--text-subtle);">距離下階段還差 8 EXP</span>
             </div>
             <div class="exp-bar-track">
-              <div class="exp-bar-fill" id="pet-exp-bar-fill" style="width: 45%;"></div>
+              <div class="exp-bar-fill" id="pet-exp-bar-fill" style="width: 0%;"></div>
             </div>
             <div class="exp-protection-reminder" id="pet-exp-weekly-status">
-              🛡️ 本週成長保護：已累積 <strong>6 / 12 EXP</strong>（本週還能成長 6 EXP）
+              🛡️ 本週成長保護：已累積 <strong>0 / 12 EXP</strong>（本週還能成長 12 EXP）
             </div>
           </div>
 
@@ -3227,18 +3441,27 @@ body::before {
         學生帳號鎖定保護中
       </h3>
       <p style="font-size: 13px; color: var(--text-dark); line-height: 1.6; margin-bottom: 18px; background: var(--peach-light); padding: 12px 16px; border-radius: 16px; border: 1px dashed var(--peach-pink);">
-        嗨，<strong id="lock-student-name">晴晴</strong>！為了維護校園資訊安全與每位小朋友的運動成果，<strong>學生帳號登入後限制任意切換至他人帳號</strong>，以防誤動或竄改其他同學的神寵與紀錄喔！( > ‿ < )💕
+        嗨，<strong id="lock-student-name">連兆玄</strong>！為了維護校園資訊安全與每位小朋友的運動成果，<strong>學生帳號登入後限制任意切換至管理後台</strong>，以防誤動或竄改其他同學的神寵與紀錄喔！( > ‿ < )💕
       </p>
 
       <div class="admin-unlock-section" style="border-top: 2px dashed var(--peach-pink); padding-top: 16px; text-align: left;">
         <div style="font-weight: 800; font-size: 13px; color: var(--lavender-violet); margin-bottom: 6px;">
-          🔑 師長管理解鎖通道 (校長 / 主任 / 老師)
+          🔑 師長管理解鎖通道 (校長 / 主任 / 組長 / 老師)
         </div>
         <p style="font-size: 11px; color: var(--text-subtle); margin-bottom: 10px;">
-          若需切換至行政處室管理員或協助學生調整資料，請師長輸入管理通關密碼：
+          請選擇師長身分並輸入管理者通關密碼（密碼僅限校長、學輔主任、生教組長更改）：
         </p>
+        <div style="margin-bottom: 8px;">
+          <select class="cute-select" id="admin-unlock-role" style="width: 100%; padding: 8px 12px; font-size: 13px;">
+            <option value="adm_principal">🏛️ 校長 (校長室 · 具更改密碼權限)</option>
+            <option value="adm_director">🛡️ 學輔主任 (學輔處 · 具更改密碼權限)</option>
+            <option value="adm_discipline">⚖️ 生教組長 (生教組 · 具更改密碼權限)</option>
+            <option value="tch_001">🏅 體育老師 (體育組)</option>
+            <option value="tch_general">🧑‍🏫 教師 (專任教師)</option>
+          </select>
+        </div>
         <div style="display: flex; gap: 8px;">
-          <input type="password" class="cute-input" id="admin-unlock-passcode" placeholder="請輸入管理密碼 (預設: 888)" style="flex: 1;" />
+          <input type="password" class="cute-input" id="admin-unlock-passcode" placeholder="請輸入管理者通關密碼" style="flex: 1;" />
           <button class="cute-btn cute-btn-primary" id="btn-submit-unlock" style="white-space: nowrap; padding: 0 18px;">
             解鎖管理 🔓
           </button>
@@ -3246,10 +3469,10 @@ body::before {
         <div id="unlock-error-hint" style="color: #D90429; font-size: 12px; margin-top: 6px; font-weight: 700; display: none;"></div>
       </div>
 
-      <!-- 新使用者快速註冊通道 -->
+      <!-- 學生名單選擇 / 新增名單快速通道 -->
       <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--peach-pink);">
         <button type="button" class="cute-btn cute-btn-outline" id="btn-student-lock-register" style="width: 100%; padding: 8px; font-size: 13px;">
-          <span>✨</span> 我是新使用者？點此註冊專屬新帳號 🐣
+          <span>📋</span> 選擇已建置學生名單 ／ 新增名單 🐣
         </button>
       </div>
     </div>
@@ -3262,7 +3485,7 @@ body::before {
             <span>🏫</span> 上林國小 · 全校帳號綜整管理中心
           </h3>
           <div style="font-size: 12px; color: var(--text-subtle); margin-top: 2px;">
-            校長、學輔主任、生教組長最高權限：綜整瀏覽、調整能力數值與刪除帳號
+            全校名單管理、能力數值調整與刪除帳號（管理者密碼僅提供校長、學輔主任、生教組長更改）
           </div>
         </div>
         <button class="cute-btn-icon-only modal-close-btn" data-modal="user-switch-modal">✕</button>
@@ -3275,11 +3498,46 @@ body::before {
         </div>
         <div class="admin-fast-switch-btns">
           <span style="font-size: 12px; font-weight: 700; color: var(--text-subtle);">快速切換處室：</span>
-          <button class="admin-role-btn" data-admin-id="adm_principal" title="切換為校長">🏛️ 校長</button>
-          <button class="admin-role-btn" data-admin-id="adm_director" title="切換為學輔主任">🛡️ 學輔主任</button>
-          <button class="admin-role-btn" data-admin-id="adm_discipline" title="切換為生教組長">⚖️ 生教組長</button>
+          <button class="admin-role-btn" data-admin-id="adm_principal" title="切換為校長 (可更改密碼)">🏛️ 校長</button>
+          <button class="admin-role-btn" data-admin-id="adm_director" title="切換為學輔主任 (可更改密碼)">🛡️ 學輔主任</button>
+          <button class="admin-role-btn" data-admin-id="adm_discipline" title="切換為生教組長 (可更改密碼)">⚖️ 生教組長</button>
           <button class="admin-role-btn" data-admin-id="tch_001" title="切換為體育老師">🏅 體育老師</button>
           <button class="admin-role-btn" data-admin-id="tch_general" title="切換為教師 (具管理與觀測權限)">🧑‍🏫 教師</button>
+        </div>
+      </div>
+
+      <!-- 管理者密碼設定專區 (嚴格限制僅校長、學輔主任、生教組長可更改) -->
+      <div class="admin-passcode-security-bar" id="admin-passcode-security-bar">
+        <div class="passcode-bar-head">
+          <div id="admin-passcode-permission-status" class="passcode-perm-status">
+            🔐 管理者密碼設定（僅限校長、學輔主任、生教組長更改）
+          </div>
+          <button type="button" class="cute-btn cute-btn-outline" id="btn-toggle-passcode-form" style="padding: 5px 14px; font-size: 12px; white-space: nowrap;">
+            🔐 更改管理者密碼
+          </button>
+        </div>
+        <div id="admin-passcode-collapse" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--peach-pink);">
+          <form id="admin-change-passcode-form">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
+              <div class="form-group-cute" style="margin-bottom: 0;">
+                <label class="form-label-cute">原管理者密碼</label>
+                <input type="password" class="cute-input" id="passcode-old-input" placeholder="請輸入目前密碼" required />
+              </div>
+              <div class="form-group-cute" style="margin-bottom: 0;">
+                <label class="form-label-cute">新管理者密碼</label>
+                <input type="password" class="cute-input" id="passcode-new-input" placeholder="至少 3 碼，勿含空白" minlength="3" required />
+              </div>
+              <div class="form-group-cute" style="margin-bottom: 0;">
+                <label class="form-label-cute">再次確認新密碼</label>
+                <input type="password" class="cute-input" id="passcode-confirm-input" placeholder="再輸入一次新密碼" minlength="3" required />
+              </div>
+            </div>
+            <div id="passcode-change-feedback" style="font-size: 12px; font-weight: 700; margin-top: 8px; display: none;"></div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px;">
+              <button type="button" class="cute-btn cute-btn-outline" id="btn-cancel-passcode" style="padding: 6px 14px; font-size: 12px;">取消</button>
+              <button type="submit" class="cute-btn cute-btn-primary" style="padding: 6px 18px; font-size: 12px;">確認更改密碼 🔐</button>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -3321,11 +3579,15 @@ body::before {
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
             <div class="form-group-cute" style="margin-bottom: 0;">
               <label class="form-label-cute">姓名</label>
-              <input type="text" class="cute-input" id="reg-name" placeholder="例如：小明" required>
+              <input type="text" class="cute-input" id="reg-name" placeholder="例如：王小明" required>
             </div>
             <div class="form-group-cute" style="margin-bottom: 0;">
               <label class="form-label-cute">班級 / 處室</label>
-              <input type="text" class="cute-input" id="reg-grade-class" placeholder="例如：三年一班" required>
+              <input type="text" class="cute-input" id="reg-grade-class" placeholder="例如：一年甲班" required>
+            </div>
+            <div class="form-group-cute" style="margin-bottom: 0;">
+              <label class="form-label-cute">座號 (選填)</label>
+              <input type="text" class="cute-input" id="reg-seat-no" placeholder="例如：09">
             </div>
             <div class="form-group-cute" style="margin-bottom: 0;">
               <label class="form-label-cute">身分類別</label>
@@ -3470,88 +3732,139 @@ body::before {
   </div>
 
   <!-- ====================================================================
-       專屬新使用者註冊彈窗 (Dedicated User Register Modal)
+       學生名單選擇與新使用者註冊彈窗 (Student Roster & New User Register Modal)
        ==================================================================== -->
   <div class="modal-overlay-cute" id="user-register-modal">
-    <div class="modal-body-card" style="max-width: 600px; width: 92%;">
+    <div class="modal-body-card" style="max-width: 720px; width: 94%;">
       <div class="modal-header-row">
         <div>
           <h3 style="font-size: 21px; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 8px;">
-            <span>✨</span> 註冊全新神寵運動帳號
+            <span>✨</span> 上林國小學生名單與新使用者註冊
           </h3>
           <div style="font-size: 12px; color: var(--text-subtle);">
-            歡迎加入上林國小！填寫基本資料並自由挑選您的命定神寵角色 🐣
+            可直接點選已建置的學生姓名登入，或切換至「新增名單」註冊新學童／師長 🐣
           </div>
         </div>
         <button class="cute-btn-icon-only modal-close-btn" data-modal="user-register-modal">✕</button>
       </div>
 
-      <form id="dedicated-register-form">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-          <div class="form-group-cute" style="margin-bottom: 0;">
-            <label class="form-label-cute">姓名</label>
-            <input type="text" class="cute-input" id="ded-reg-name" placeholder="請輸入姓名 (如：小明)" required />
-          </div>
-          <div class="form-group-cute" style="margin-bottom: 0;">
-            <label class="form-label-cute">班級 / 處室</label>
-            <input type="text" class="cute-input" id="ded-reg-class" placeholder="如：三年一班 或 學務處" required />
-          </div>
-        </div>
-
-        <div class="form-group-cute" style="margin-bottom: 16px;">
-          <label class="form-label-cute">身分類別</label>
-          <select class="cute-select" id="ded-reg-role">
-            <option value="student">🎒 學童 (以運動健康養成神寵)</option>
-            <option value="general_teacher">🧑‍🏫 教師 (具管理與觀測權限)</option>
-            <option value="teacher">🏅 體育老師 (具管理與觀測權限)</option>
-            <option value="discipline">⚖️ 生教組長 (具全校管理權限)</option>
-            <option value="director">🛡️ 學輔主任 (具全校管理權限)</option>
-            <option value="principal">🏛️ 校長 (具全校最高管理權限)</option>
-          </select>
-        </div>
-
-        <div style="margin-bottom: 20px;">
-          <label class="form-label-cute" style="margin-bottom: 8px; display: block;">
-            🎨 自由選擇第一階命定神寵蛋 (初始 0 EXP，達標解鎖後續進化形態)
-          </label>
-          <div class="pet-select-cards-grid" id="ded-reg-pet-grid">
-            <label class="pet-select-card active" data-series="flame">
-              <input type="radio" name="ded_egg_series" value="flame" checked style="display: none;" />
-              <div class="pet-select-card-icon">🔥</div>
-              <div class="pet-select-card-title">美德-烈焰</div>
-              <div class="pet-select-card-desc">命定第一階 · 美德-烈焰蛋 🥚</div>
-            </label>
-            <label class="pet-select-card" data-series="wave">
-              <input type="radio" name="ded_egg_series" value="wave" style="display: none;" />
-              <div class="pet-select-card-icon">🌊</div>
-              <div class="pet-select-card-title">健康-碧浪</div>
-              <div class="pet-select-card-desc">命定第一階 · 健康-碧浪蛋 🥚</div>
-            </label>
-            <label class="pet-select-card" data-series="forest">
-              <input type="radio" name="ded_egg_series" value="forest" style="display: none;" />
-              <div class="pet-select-card-icon">🌿</div>
-              <div class="pet-select-card-title">生態-森靈</div>
-              <div class="pet-select-card-desc">命定第一階 · 生態-森靈蛋 🥚</div>
-            </label>
-            <label class="pet-select-card" data-series="sky">
-              <input type="radio" name="ded_egg_series" value="sky" style="display: none;" />
-              <div class="pet-select-card-icon">☁️</div>
-              <div class="pet-select-card-title">樂學-雲翼</div>
-              <div class="pet-select-card-desc">命定第一階 · 樂學-雲翼蛋 🥚</div>
-            </label>
-            <label class="pet-select-card" data-series="shadow">
-              <input type="radio" name="ded_egg_series" value="shadow" style="display: none;" />
-              <div class="pet-select-card-icon">🔮</div>
-              <div class="pet-select-card-title">韌性-暗影</div>
-              <div class="pet-select-card-desc">命定第一階 · 韌性-暗影蛋 🥚</div>
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="cute-btn cute-btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">
-          確認註冊並開始運動養成 🐣✨
+      <!-- 模式切換分頁列：已建置學生名單 / 新增名單 -->
+      <div class="roster-modal-tabs" id="roster-modal-tabs">
+        <button type="button" class="roster-tab-btn active" data-roster-tab="roster-list">
+          📋 已建置學生名單 (<span id="roster-total-count">30</span>)
         </button>
-      </form>
+        <button type="button" class="roster-tab-btn" data-roster-tab="roster-add">
+          ➕ 新增名單（註冊新帳號）
+        </button>
+      </div>
+
+      <!-- 分頁 1：已建置學生名單快速登入區 -->
+      <div id="roster-list-panel">
+        <div class="roster-filter-bar">
+          <div class="roster-grade-pills" id="roster-grade-pills">
+            <button type="button" class="roster-grade-pill active" data-grade="all">全部年級</button>
+            <button type="button" class="roster-grade-pill" data-grade="一年甲班">一年甲班</button>
+            <button type="button" class="roster-grade-pill" data-grade="二年甲班">二年甲班</button>
+            <button type="button" class="roster-grade-pill" data-grade="三年甲班">三年甲班</button>
+            <button type="button" class="roster-grade-pill" data-grade="四年甲班">四年甲班</button>
+            <button type="button" class="roster-grade-pill" data-grade="五年甲班">五年甲班</button>
+            <button type="button" class="roster-grade-pill" data-grade="六年甲班">六年甲班</button>
+          </div>
+          <input type="text" class="cute-input" id="roster-search-input" placeholder="🔍 搜尋姓名、班級或座號..." style="margin-top: 8px; width: 100%;" />
+        </div>
+
+        <div class="roster-student-grid" id="roster-student-grid">
+          <!-- 動態渲染已建置學生名單卡片 -->
+        </div>
+
+        <div class="roster-bottom-tip">
+          <span>💡 找不到自己的名字或有新轉入同學？</span>
+          <button type="button" class="cute-btn cute-btn-outline" id="btn-jump-to-add-roster" style="padding: 5px 14px; font-size: 12px;">
+            ➕ 立即新增名單
+          </button>
+        </div>
+      </div>
+
+      <!-- 分頁 2：新增名單（註冊全新帳號） -->
+      <div id="roster-add-panel" style="display: none;">
+        <form id="dedicated-register-form">
+          <div style="display: grid; grid-template-columns: 1.2fr 1.2fr 0.8fr; gap: 10px; margin-bottom: 12px;">
+            <div class="form-group-cute" style="margin-bottom: 0;">
+              <label class="form-label-cute">姓名</label>
+              <input type="text" class="cute-input" id="ded-reg-name" placeholder="請輸入姓名" required />
+            </div>
+            <div class="form-group-cute" style="margin-bottom: 0;">
+              <label class="form-label-cute">班級 / 處室</label>
+              <input type="text" class="cute-input" id="ded-reg-class" list="shanglin-class-datalist" placeholder="如：一年甲班" required />
+              <datalist id="shanglin-class-datalist">
+                <option value="一年甲班"></option>
+                <option value="二年甲班"></option>
+                <option value="三年甲班"></option>
+                <option value="四年甲班"></option>
+                <option value="五年甲班"></option>
+                <option value="六年甲班"></option>
+                <option value="學輔處"></option>
+                <option value="教師辦公室"></option>
+              </datalist>
+            </div>
+            <div class="form-group-cute" style="margin-bottom: 0;">
+              <label class="form-label-cute">座號 (選填)</label>
+              <input type="text" class="cute-input" id="ded-reg-seat" placeholder="如：09" maxlength="4" />
+            </div>
+          </div>
+
+          <div class="form-group-cute" style="margin-bottom: 14px;">
+            <label class="form-label-cute">身分類別</label>
+            <select class="cute-select" id="ded-reg-role">
+              <option value="student">🎒 學童 (加入學生名單，以運動養成神寵)</option>
+              <option value="general_teacher">🧑‍🏫 教師 (具管理與觀測權限)</option>
+              <option value="teacher">🏅 體育老師 (具管理與觀測權限)</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <label class="form-label-cute" style="margin-bottom: 8px; display: block;">
+              🎨 自由選擇第一階命定神寵蛋 (初始 0 EXP，達標解鎖後續進化形態)
+            </label>
+            <div class="pet-select-cards-grid" id="ded-reg-pet-grid">
+              <label class="pet-select-card active" data-series="flame">
+                <input type="radio" name="ded_egg_series" value="flame" checked style="display: none;" />
+                <div class="pet-select-card-icon">🔥</div>
+                <div class="pet-select-card-title">美德-烈焰</div>
+                <div class="pet-select-card-desc">命定第一階 · 美德-烈焰蛋 🥚</div>
+              </label>
+              <label class="pet-select-card" data-series="wave">
+                <input type="radio" name="ded_egg_series" value="wave" style="display: none;" />
+                <div class="pet-select-card-icon">🌊</div>
+                <div class="pet-select-card-title">健康-碧浪</div>
+                <div class="pet-select-card-desc">命定第一階 · 健康-碧浪蛋 🥚</div>
+              </label>
+              <label class="pet-select-card" data-series="forest">
+                <input type="radio" name="ded_egg_series" value="forest" style="display: none;" />
+                <div class="pet-select-card-icon">🌿</div>
+                <div class="pet-select-card-title">生態-森靈</div>
+                <div class="pet-select-card-desc">命定第一階 · 生態-森靈蛋 🥚</div>
+              </label>
+              <label class="pet-select-card" data-series="sky">
+                <input type="radio" name="ded_egg_series" value="sky" style="display: none;" />
+                <div class="pet-select-card-icon">☁️</div>
+                <div class="pet-select-card-title">樂學-雲翼</div>
+                <div class="pet-select-card-desc">命定第一階 · 樂學-雲翼蛋 🥚</div>
+              </label>
+              <label class="pet-select-card" data-series="shadow">
+                <input type="radio" name="ded_egg_series" value="shadow" style="display: none;" />
+                <div class="pet-select-card-icon">🔮</div>
+                <div class="pet-select-card-title">韌性-暗影</div>
+                <div class="pet-select-card-desc">命定第一階 · 韌性-暗影蛋 🥚</div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="cute-btn cute-btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">
+            確認新增名單並開始運動養成 🐣✨
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -3601,16 +3914,55 @@ const CONFIG = {
     textMuted: '#8C7A79'       // 柔灰文字
   },
 
-  // 角色權限體系 (學生帳號保護鎖定，校長/主任/組長/體育老師/教師具綜整瀏覽、調整與刪除權限)
+  // 角色權限體系 (學生帳號保護鎖定；校長/主任/組長/體育老師/教師具管理權限；管理者密碼僅限校長、學輔主任、生教組長更改)
   ROLES: {
-    student:         { id: 'student',         name: '學童',         badge: '🎒 學童',       isAdmin: false },
-    principal:       { id: 'principal',       name: '校長',         badge: '🏛️ 校長',       isAdmin: true },
-    director:        { id: 'director',        name: '學輔主任',     badge: '🛡️ 學輔主任',   isAdmin: true },
-    discipline:      { id: 'discipline',      name: '生教組長',     badge: '⚖️ 生教組長',   isAdmin: true },
-    teacher:         { id: 'teacher',         name: '體育老師',     badge: '🏅 體育老師',   isAdmin: true },
-    general_teacher: { id: 'general_teacher', name: '教師',         badge: '🧑‍🏫 教師',       isAdmin: true }
+    student:         { id: 'student',         name: '學童',         badge: '🎒 學童',       isAdmin: false, canChangePasscode: false },
+    principal:       { id: 'principal',       name: '校長',         badge: '🏛️ 校長',       isAdmin: true,  canChangePasscode: true  },
+    director:        { id: 'director',        name: '學輔主任',     badge: '🛡️ 學輔主任',   isAdmin: true,  canChangePasscode: true  },
+    discipline:      { id: 'discipline',      name: '生教組長',     badge: '⚖️ 生教組長',   isAdmin: true,  canChangePasscode: true  },
+    teacher:         { id: 'teacher',         name: '體育老師',     badge: '🏅 體育老師',   isAdmin: true,  canChangePasscode: false },
+    general_teacher: { id: 'general_teacher', name: '教師',         badge: '🧑‍🏫 教師',       isAdmin: true,  canChangePasscode: false }
   },
-  ADMIN_PASSCODE: '888', // 教師與處室管理員解鎖密碼
+  PASSWORD_MANAGER_ROLES: ['principal', 'director', 'discipline'], // 僅校長、學輔主任、生教組長可更改管理者密碼
+  ADMIN_PASSCODE: '888', // 教師與處室管理員解鎖預設密碼 (可由校長、學輔主任、生教組長於系統內更改)
+
+  // 已廢除之展示測試帳號 (系統啟動與同步時自動清理)
+  LEGACY_DEMO_STUDENT_IDS: ['std_001', 'std_002', 'std_003'],
+  LEGACY_DEMO_STUDENT_NAMES: ['晴晴', '睿睿', '涵涵'],
+
+  // 上林國小正式在籍學生名單 (30 位學童，依年級、班級、座號排序)
+  DEFAULT_STUDENTS: [
+    { id: 'std_1a_01', name: '連兆玄', grade: 1, className: '甲', gradeClass: '一年甲班', seatNo: '01', eggSeries: 'flame' },
+    { id: 'std_1a_03', name: '謝承恩', grade: 1, className: '甲', gradeClass: '一年甲班', seatNo: '03', eggSeries: 'wave' },
+    { id: 'std_2a_01', name: '卓柏佑', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '01', eggSeries: 'forest' },
+    { id: 'std_2a_02', name: '藍晟彧', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '02', eggSeries: 'sky' },
+    { id: 'std_2a_03', name: '簡辰磬', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '03', eggSeries: 'shadow' },
+    { id: 'std_2a_04', name: '游昊恩', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '04', eggSeries: 'flame' },
+    { id: 'std_2a_05', name: '林依錡', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '05', eggSeries: 'wave' },
+    { id: 'std_2a_06', name: '馮靖善', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '06', eggSeries: 'forest' },
+    { id: 'std_2a_07', name: '連怡捷', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '07', eggSeries: 'sky' },
+    { id: 'std_2a_08', name: '謝茗棋', grade: 2, className: '甲', gradeClass: '二年甲班', seatNo: '08', eggSeries: 'shadow' },
+    { id: 'std_3a_01', name: '張則宇', grade: 3, className: '甲', gradeClass: '三年甲班', seatNo: '01', eggSeries: 'flame' },
+    { id: 'std_3a_02', name: '游心緹', grade: 3, className: '甲', gradeClass: '三年甲班', seatNo: '02', eggSeries: 'wave' },
+    { id: 'std_3a_03', name: '施云禎', grade: 3, className: '甲', gradeClass: '三年甲班', seatNo: '03', eggSeries: 'forest' },
+    { id: 'std_3a_04', name: '張玲云', grade: 3, className: '甲', gradeClass: '三年甲班', seatNo: '04', eggSeries: 'sky' },
+    { id: 'std_4a_01', name: '張凱傑', grade: 4, className: '甲', gradeClass: '四年甲班', seatNo: '01', eggSeries: 'shadow' },
+    { id: 'std_4a_02', name: '王宥櫪', grade: 4, className: '甲', gradeClass: '四年甲班', seatNo: '02', eggSeries: 'flame' },
+    { id: 'std_4a_03', name: '謝宇恩', grade: 4, className: '甲', gradeClass: '四年甲班', seatNo: '03', eggSeries: 'wave' },
+    { id: 'std_4a_04', name: '卓柏妍', grade: 4, className: '甲', gradeClass: '四年甲班', seatNo: '04', eggSeries: 'forest' },
+    { id: 'std_4a_05', name: '簡睿萱', grade: 4, className: '甲', gradeClass: '四年甲班', seatNo: '05', eggSeries: 'sky' },
+    { id: 'std_4a_06', name: '詹紓瑶', grade: 4, className: '甲', gradeClass: '四年甲班', seatNo: '06', eggSeries: 'shadow' },
+    { id: 'std_5a_01', name: '謝忻甫', grade: 5, className: '甲', gradeClass: '五年甲班', seatNo: '01', eggSeries: 'flame' },
+    { id: 'std_5a_02', name: '詹至璿', grade: 5, className: '甲', gradeClass: '五年甲班', seatNo: '02', eggSeries: 'wave' },
+    { id: 'std_5a_03', name: '藍右恩', grade: 5, className: '甲', gradeClass: '五年甲班', seatNo: '03', eggSeries: 'forest' },
+    { id: 'std_5a_04', name: '施瑜柔', grade: 5, className: '甲', gradeClass: '五年甲班', seatNo: '04', eggSeries: 'sky' },
+    { id: 'std_5a_07', name: '藍民宇', grade: 5, className: '甲', gradeClass: '五年甲班', seatNo: '07', eggSeries: 'shadow' },
+    { id: 'std_6a_01', name: '林思妤', grade: 6, className: '甲', gradeClass: '六年甲班', seatNo: '01', eggSeries: 'flame' },
+    { id: 'std_6a_02', name: '呂紹暘', grade: 6, className: '甲', gradeClass: '六年甲班', seatNo: '02', eggSeries: 'wave' },
+    { id: 'std_6a_03', name: '藍右崴', grade: 6, className: '甲', gradeClass: '六年甲班', seatNo: '03', eggSeries: 'forest' },
+    { id: 'std_6a_04', name: '簡浚傑', grade: 6, className: '甲', gradeClass: '六年甲班', seatNo: '04', eggSeries: 'sky' },
+    { id: 'std_6a_05', name: '林子權', grade: 6, className: '甲', gradeClass: '六年甲班', seatNo: '05', eggSeries: 'shadow' }
+  ],
 
   // Google 試算表 (Google Sheets) + Google Apps Script (GAS) 雲端 API 設定
   // 部署完成後，將 Web 應用程式網址填入此處 (或於教師模擬實驗室中貼上)，全校即自動啟用雲端同步！
@@ -5681,28 +6033,28 @@ class PetRenderer {
       // 摸摸撒嬌瞇眼笑 (> ‿ <)
       eyes = `
         <!-- 左笑眼 > -->
-        <path d="${cx - eyeDist - 12} ${eyeY - 7} L${cx - eyeDist + 4} ${eyeY} L${cx - eyeDist - 12} ${eyeY + 7}" 
+        <path d="M${cx - eyeDist - 12} ${eyeY - 7} L${cx - eyeDist + 4} ${eyeY} L${cx - eyeDist - 12} ${eyeY + 7}" 
               stroke="#4A3E3D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         <!-- 右笑眼 < -->
-        <path d="${cx + eyeDist + 12} ${eyeY - 7} L${cx + eyeDist - 4} ${eyeY} L${cx + eyeDist + 12} ${eyeY + 7}" 
+        <path d="M${cx + eyeDist + 12} ${eyeY - 7} L${cx + eyeDist - 4} ${eyeY} L${cx + eyeDist + 12} ${eyeY + 7}" 
               stroke="#4A3E3D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       `;
       mouth = `
         <!-- 甜甜開懷大笑口 -->
-        <path d="${cx - 10} ${cy + 10} Q${cx} ${cy + 22} ${cx + 10} ${cy + 10} Z" fill="#FF758F" stroke="#4A3E3D" stroke-width="2.5"/>
+        <path d="M${cx - 10} ${cy + 10} Q${cx} ${cy + 22} ${cx + 10} ${cy + 10} Z" fill="#FF758F" stroke="#4A3E3D" stroke-width="2.5"/>
       `;
     } else if (expr === 'chewing') {
       // 咀嚼嚼表情 ( ˘ω˘ )
       eyes = `
         <!-- 享受瞇眼 ˘ ˘ -->
-        <path d="${cx - eyeDist - 10} ${eyeY} Q${cx - eyeDist} ${eyeY + 8} ${cx - eyeDist + 10} ${eyeY}" 
+        <path d="M${cx - eyeDist - 10} ${eyeY} Q${cx - eyeDist} ${eyeY + 8} ${cx - eyeDist + 10} ${eyeY}" 
               stroke="#4A3E3D" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <path d="${cx + eyeDist - 10} ${eyeY} Q${cx + eyeDist} ${eyeY + 8} ${cx + eyeDist + 10} ${eyeY}" 
+        <path d="M${cx + eyeDist - 10} ${eyeY} Q${cx + eyeDist} ${eyeY + 8} ${cx + eyeDist + 10} ${eyeY}" 
               stroke="#4A3E3D" stroke-width="4" stroke-linecap="round" fill="none"/>
       `;
       mouth = `
         <!-- 鼓起腮幫子咀嚼口 ω -->
-        <path d="${cx - 10} ${cy + 12} Q${cx - 5} ${cy + 18} ${cx} ${cy + 14} Q${cx + 5} ${cy + 18} ${cx + 10} ${cy + 12}" 
+        <path d="M${cx - 10} ${cy + 12} Q${cx - 5} ${cy + 18} ${cx} ${cy + 14} Q${cx + 5} ${cy + 18} ${cx + 10} ${cy + 12}" 
               stroke="#4A3E3D" stroke-width="3" stroke-linecap="round" fill="none"/>
       `;
     } else if (expr === 'starry') {
@@ -5726,7 +6078,7 @@ class PetRenderer {
       `;
       mouth = `
         <!-- 呆萌貓咪嘴 ω -->
-        <path d="${cx - 8} ${cy + 11} Q${cx - 4} ${cy + 16} ${cx} ${cy + 12} Q${cx + 4} ${cy + 16} ${cx + 8} ${cy + 11}" 
+        <path d="M${cx - 8} ${cy + 11} Q${cx - 4} ${cy + 16} ${cx} ${cy + 12} Q${cx + 4} ${cy + 16} ${cx + 8} ${cy + 11}" 
               stroke="#4A3E3D" stroke-width="3" stroke-linecap="round" fill="none"/>
       `;
     }
@@ -6232,30 +6584,121 @@ const STORAGE_KEY_USERS = 'shanglin_pet_users_v4';
 const STORAGE_KEY_CURRENT_USER_ID = 'shanglin_pet_current_uid_v4';
 const STORAGE_KEY_GAS_URL = 'shanglin_pet_gas_url_v4';
 const STORAGE_KEY_CLOUD_STATS = 'shanglin_pet_cloud_stats_v4';
+const STORAGE_KEY_ADMIN_PASSCODE = 'shanglin_pet_admin_passcode_v4';
+const STORAGE_KEY_ROSTER_VERSION = 'shanglin_pet_roster_ver_2026_v1';
 
 class StorageManager {
   constructor() {
+    this._memoryStore = {};
     this.users = [];
     this.currentUserId = null;
-    this.gasUrl = (typeof CONFIG !== 'undefined' && CONFIG.GAS_API_URL) || localStorage.getItem(STORAGE_KEY_GAS_URL) || '';
-    this.cloudStats = JSON.parse(localStorage.getItem(STORAGE_KEY_CLOUD_STATS) || 'null');
+    this.gasUrl = (typeof CONFIG !== 'undefined' && CONFIG.GAS_API_URL) || this.safeGetItem(STORAGE_KEY_GAS_URL) || '';
+    this.cloudStats = this.safeJsonParse(this.safeGetItem(STORAGE_KEY_CLOUD_STATS), null);
     this.cloudConnected = false;
     this.isSyncing = false;
     this.onSyncCallbacks = [];
     this.init();
   }
 
+  safeGetItem(key) {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const val = localStorage.getItem(key);
+        if (val !== null && val !== undefined) return val;
+      }
+    } catch (e) {
+      // localStorage 在部分受限環境 (如隱私模式、內嵌預覽或受限 file://) 可能無法存取，改由記憶體備援
+    }
+    return Object.prototype.hasOwnProperty.call(this._memoryStore, key) ? this._memoryStore[key] : null;
+  }
+
+  safeSetItem(key, value) {
+    this._memoryStore[key] = String(value);
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(key, String(value));
+      }
+    } catch (e) {
+      console.warn('localStorage write unavailable, using in-memory fallback:', key);
+    }
+  }
+
+  safeRemoveItem(key) {
+    delete this._memoryStore[key];
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.removeItem(key);
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  safeJsonParse(raw, fallbackVal) {
+    if (!raw || typeof raw !== 'string') return fallbackVal;
+    try {
+      const parsed = JSON.parse(raw);
+      return (parsed !== undefined && parsed !== null) ? parsed : fallbackVal;
+    } catch (e) {
+      return fallbackVal;
+    }
+  }
+
+  normalizeUser(u) {
+    if (!u || typeof u !== 'object') return null;
+    const ab = (u.abilities && typeof u.abilities === 'object') ? u.abilities : {};
+    const validSeries = (typeof CONFIG !== 'undefined' && CONFIG.EGG_SERIES && CONFIG.EGG_SERIES[u.eggSeries])
+      ? u.eggSeries
+      : 'flame';
+    return {
+      ...u,
+      id: String(u.id || ('usr_' + Date.now() + '_' + Math.floor(Math.random() * 1000))),
+      name: String(u.name || '學童'),
+      role: String(u.role || 'student'),
+      gradeClass: String(u.gradeClass || ''),
+      seatNo: u.seatNo ? String(u.seatNo) : '',
+      eggSeries: validSeries,
+      totalExp: Math.max(0, Number(u.totalExp) || 0),
+      currentWeeklyExp: Math.max(0, Number(u.currentWeeklyExp) || 0),
+      currentWeekKey: String(u.currentWeekKey || this.getWeekKey(new Date())),
+      simulatedDate: String(u.simulatedDate || this.getFormattedDate(new Date())),
+      abilities: {
+        endurance: Math.max(0, Number(ab.endurance) || 0),
+        strength: Math.max(0, Number(ab.strength) || 0),
+        agility: Math.max(0, Number(ab.agility) || 0),
+        coordination: Math.max(0, Number(ab.coordination) || 0)
+      },
+      primaryAbility: u.primaryAbility || null,
+      consecutiveLeadCount: Number(u.consecutiveLeadCount) || 0,
+      ultimateBranch: u.ultimateBranch || 'A',
+      logs: Array.isArray(u.logs) ? u.logs : []
+    };
+  }
+
   init() {
     try {
-      const storedUsers = localStorage.getItem(STORAGE_KEY_USERS);
-      if (storedUsers) {
-        this.users = JSON.parse(storedUsers);
+      // 載入自訂管理者密碼 (若已由校長/學輔主任/生教組長更改)
+      const savedPasscode = this.safeGetItem(STORAGE_KEY_ADMIN_PASSCODE);
+      if (savedPasscode && typeof CONFIG !== 'undefined') {
+        CONFIG.ADMIN_PASSCODE = savedPasscode;
+      }
+
+      const storedUsers = this.safeGetItem(STORAGE_KEY_USERS);
+      const parsedUsers = this.safeJsonParse(storedUsers, null);
+      if (Array.isArray(parsedUsers) && parsedUsers.length > 0) {
+        this.users = parsedUsers.map(u => this.normalizeUser(u)).filter(Boolean);
+        this.purgeLegacyDemoUsers();
+        this.ensureDefaultStudents();
         this.ensureAdminAccounts();
       } else {
         this.seedDefaultUsers();
       }
 
-      const currentUid = localStorage.getItem(STORAGE_KEY_CURRENT_USER_ID);
+      if (!Array.isArray(this.users) || this.users.length === 0) {
+        this.seedDefaultUsers();
+      }
+
+      const currentUid = this.safeGetItem(STORAGE_KEY_CURRENT_USER_ID);
       if (currentUid && this.users.find(u => u.id === currentUid)) {
         this.currentUserId = currentUid;
       } else if (this.users.length > 0) {
@@ -6273,67 +6716,110 @@ class StorageManager {
     }
   }
 
+  /**
+   * 檢查是否為舊版示範假帳號 (晴晴、睿睿、涵涵)
+   */
+  isLegacyDemoUser(u) {
+    if (!u) return false;
+    const legacyIds = (typeof CONFIG !== 'undefined' && CONFIG.LEGACY_DEMO_STUDENT_IDS) || ['std_001', 'std_002', 'std_003'];
+    const legacyNames = (typeof CONFIG !== 'undefined' && CONFIG.LEGACY_DEMO_STUDENT_NAMES) || ['晴晴', '睿睿', '涵涵'];
+    if (legacyIds.includes(u.id)) return true;
+    if (u.role === 'student' && legacyNames.includes(u.name)) return true;
+    return false;
+  }
+
+  /**
+   * 清除舊版測試資料 (晴晴、睿睿、涵涵)
+   */
+  purgeLegacyDemoUsers() {
+    const beforeLen = this.users.length;
+    this.users = this.users.filter(u => !this.isLegacyDemoUser(u));
+    if (this.users.length !== beforeLen) {
+      this.save();
+    }
+  }
+
+  /**
+   * 建立單一正式學童初始物件
+   */
+  buildStudentObject(s, todayStr, weekKey) {
+    return {
+      id: s.id,
+      name: s.name,
+      role: 'student',
+      grade: s.grade || '',
+      className: s.className || '',
+      gradeClass: s.gradeClass || `${s.grade || ''}年${s.className || ''}班`,
+      seatNo: s.seatNo || '',
+      eggSeries: s.eggSeries || 'flame',
+      totalExp: 0,
+      currentWeeklyExp: 0,
+      currentWeekKey: weekKey,
+      simulatedDate: todayStr,
+      abilities: { endurance: 0, strength: 0, agility: 0, coordination: 0 },
+      primaryAbility: null,
+      consecutiveLeadCount: 0,
+      ultimateBranch: 'A',
+      logs: []
+    };
+  }
+
+  /**
+   * 確保正式 30 位學生名單已匯入本機名冊 (僅初次遷移時自動補齊，避免干擾後續手動刪除)
+   */
+  ensureDefaultStudents() {
+    if (typeof CONFIG === 'undefined' || !Array.isArray(CONFIG.DEFAULT_STUDENTS)) return;
+    const alreadySeeded = this.safeGetItem(STORAGE_KEY_ROSTER_VERSION) === 'done';
+    const hasAnyStudent = this.users.some(u => u.role === 'student');
+    if (alreadySeeded && hasAnyStudent) return;
+
+    const todayStr = this.getFormattedDate(new Date());
+    const weekKey = this.getWeekKey(new Date());
+    const toInsert = [];
+
+    CONFIG.DEFAULT_STUDENTS.forEach(s => {
+      const exists = this.users.find(u =>
+        u.id === s.id ||
+        (u.role === 'student' && u.name === s.name && u.gradeClass === s.gradeClass)
+      );
+      if (!exists) {
+        toInsert.push(this.buildStudentObject(s, todayStr, weekKey));
+      } else if (!exists.seatNo && s.seatNo) {
+        exists.seatNo = s.seatNo;
+        exists.grade = s.grade;
+        exists.className = s.className;
+      }
+    });
+
+    if (toInsert.length > 0) {
+      // 將正式學生置於管理員帳號之前，方便開啟直接呈現學生視角
+      const existingStudents = this.users.filter(u => u.role === 'student');
+      const existingStaff = this.users.filter(u => u.role !== 'student');
+      this.users = [...toInsert, ...existingStudents, ...existingStaff];
+    }
+
+    this.safeSetItem(STORAGE_KEY_ROSTER_VERSION, 'done');
+    this.save();
+  }
+
   seedDefaultUsers() {
     const todayStr = this.getFormattedDate(new Date());
     const weekKey = this.getWeekKey(new Date());
 
-    // 依使用者需求：全員初始皆為 0 EXP 無經驗值，去除姓氏，體育組長改為體育老師，自由選擇神寵角色
+    // 建置上林國小正式 30 位學生名單 (已移除晴晴、睿睿、涵涵，全員初始 0 EXP)
+    const defaultStudents = (typeof CONFIG !== 'undefined' && Array.isArray(CONFIG.DEFAULT_STUDENTS))
+      ? CONFIG.DEFAULT_STUDENTS.map(s => this.buildStudentObject(s, todayStr, weekKey))
+      : [];
+
     this.users = [
-      {
-        id: 'std_001',
-        name: '晴晴',
-        role: 'student',
-        gradeClass: '六年一班',
-        eggSeries: 'flame',
-        totalExp: 0, // 初始 0 EXP
-        currentWeeklyExp: 0,
-        currentWeekKey: weekKey,
-        simulatedDate: todayStr,
-        abilities: { endurance: 0, strength: 0, agility: 0, coordination: 0 },
-        primaryAbility: null,
-        consecutiveLeadCount: 0,
-        ultimateBranch: 'A',
-        logs: []
-      },
-      {
-        id: 'std_002',
-        name: '睿睿',
-        role: 'student',
-        gradeClass: '五年二班',
-        eggSeries: 'wave',
-        totalExp: 0, // 初始 0 EXP
-        currentWeeklyExp: 0,
-        currentWeekKey: weekKey,
-        simulatedDate: todayStr,
-        abilities: { endurance: 0, strength: 0, agility: 0, coordination: 0 },
-        primaryAbility: null,
-        consecutiveLeadCount: 0,
-        ultimateBranch: 'A',
-        logs: []
-      },
-      {
-        id: 'std_003',
-        name: '涵涵',
-        role: 'student',
-        gradeClass: '四年三班',
-        eggSeries: 'forest',
-        totalExp: 0, // 初始 0 EXP
-        currentWeeklyExp: 0,
-        currentWeekKey: weekKey,
-        simulatedDate: todayStr,
-        abilities: { endurance: 0, strength: 0, agility: 0, coordination: 0 },
-        primaryAbility: null,
-        consecutiveLeadCount: 0,
-        ultimateBranch: 'B',
-        logs: []
-      },
+      ...defaultStudents,
       {
         id: 'adm_principal',
-        name: '校長', // 去除姓氏
+        name: '校長',
         role: 'principal',
         gradeClass: '校長室',
         eggSeries: 'flame',
-        totalExp: 0, // 初始 0 EXP
+        totalExp: 0,
         currentWeeklyExp: 0,
         currentWeekKey: weekKey,
         simulatedDate: todayStr,
@@ -6345,11 +6831,11 @@ class StorageManager {
       },
       {
         id: 'adm_director',
-        name: '學輔主任', // 去除姓氏
+        name: '學輔主任',
         role: 'director',
         gradeClass: '學輔處',
         eggSeries: 'forest',
-        totalExp: 0, // 初始 0 EXP
+        totalExp: 0,
         currentWeeklyExp: 0,
         currentWeekKey: weekKey,
         simulatedDate: todayStr,
@@ -6361,11 +6847,11 @@ class StorageManager {
       },
       {
         id: 'adm_discipline',
-        name: '生教組長', // 去除姓氏
+        name: '生教組長',
         role: 'discipline',
         gradeClass: '生教組',
         eggSeries: 'shadow',
-        totalExp: 0, // 初始 0 EXP
+        totalExp: 0,
         currentWeeklyExp: 0,
         currentWeekKey: weekKey,
         simulatedDate: todayStr,
@@ -6377,11 +6863,11 @@ class StorageManager {
       },
       {
         id: 'tch_001',
-        name: '體育老師', // 體育組長改為體育老師，去除姓氏
+        name: '體育老師',
         role: 'teacher',
         gradeClass: '體育組',
         eggSeries: 'sky',
-        totalExp: 0, // 初始 0 EXP
+        totalExp: 0,
         currentWeeklyExp: 0,
         currentWeekKey: weekKey,
         simulatedDate: todayStr,
@@ -6393,11 +6879,11 @@ class StorageManager {
       },
       {
         id: 'tch_general',
-        name: '教師', // 專任/導師教師身分，具全校管理與觀測權限
+        name: '教師',
         role: 'general_teacher',
         gradeClass: '專任教師',
         eggSeries: 'forest',
-        totalExp: 0, // 初始 0 EXP
+        totalExp: 0,
         currentWeeklyExp: 0,
         currentWeekKey: weekKey,
         simulatedDate: todayStr,
@@ -6409,7 +6895,8 @@ class StorageManager {
       }
     ];
 
-    this.currentUserId = this.users[0].id;
+    this.safeSetItem(STORAGE_KEY_ROSTER_VERSION, 'done');
+    this.currentUserId = this.users[0] ? this.users[0].id : 'adm_principal';
     this.save();
   }
 
@@ -6533,13 +7020,9 @@ class StorageManager {
   }
 
   save() {
-    try {
-      localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(this.users));
-      if (this.currentUserId) {
-        localStorage.setItem(STORAGE_KEY_CURRENT_USER_ID, this.currentUserId);
-      }
-    } catch (e) {
-      console.error('Failed to save to localStorage', e);
+    this.safeSetItem(STORAGE_KEY_USERS, JSON.stringify(this.users));
+    if (this.currentUserId) {
+      this.safeSetItem(STORAGE_KEY_CURRENT_USER_ID, this.currentUserId);
     }
   }
 
@@ -6561,11 +7044,15 @@ class StorageManager {
     const todayStr = this.getFormattedDate(new Date());
     const weekKey = this.getWeekKey(new Date());
 
+    const rawSeat = (userData.seatNo || '').toString().trim();
+    const formattedSeat = rawSeat ? rawSeat.padStart(2, '0') : '';
+
     const newUser = {
       id: 'usr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-      name: userData.name || '新同學',
+      name: (userData.name || '新同學').trim(),
       role: userData.role || 'student',
-      gradeClass: userData.gradeClass || '三年甲班',
+      gradeClass: (userData.gradeClass || '一年甲班').trim(),
+      seatNo: formattedSeat,
       eggSeries: userData.eggSeries || 'flame',
       totalExp: 0, // 初始蛋期
       currentWeeklyExp: 0,
@@ -6584,8 +7071,12 @@ class StorageManager {
     };
 
     this.users.push(newUser);
-    this.currentUserId = newUser.id;
+    if (userData.switchImmediately !== false) {
+      this.currentUserId = newUser.id;
+    }
     this.save();
+    // 背景同步新名單至 Google 試算表
+    this.syncUserToGas(newUser);
     return newUser;
   }
 
@@ -6613,6 +7104,85 @@ class StorageManager {
     return this.isUserAdmin(this.getCurrentUser());
   }
 
+  /**
+   * 管理者密碼更改權限判斷：僅限「校長、學輔主任、生教組長」可更改管理者密碼
+   */
+  canChangeAdminPasscode(user) {
+    if (!user) return false;
+    const allowedRoles = (typeof CONFIG !== 'undefined' && Array.isArray(CONFIG.PASSWORD_MANAGER_ROLES))
+      ? CONFIG.PASSWORD_MANAGER_ROLES
+      : ['principal', 'director', 'discipline'];
+    return allowedRoles.includes(user.role);
+  }
+
+  isCurrentUserPasswordManager() {
+    return this.canChangeAdminPasscode(this.getCurrentUser());
+  }
+
+  /**
+   * 取得目前生效之管理者密碼
+   */
+  getAdminPasscode() {
+    const saved = this.safeGetItem(STORAGE_KEY_ADMIN_PASSCODE);
+    if (saved && saved.trim()) return saved.trim();
+    return (typeof CONFIG !== 'undefined' && CONFIG.ADMIN_PASSCODE) ? String(CONFIG.ADMIN_PASSCODE) : '888';
+  }
+
+  /**
+   * 驗證管理者通關密碼
+   */
+  verifyAdminPasscode(inputCode) {
+    return String(inputCode || '').trim() === this.getAdminPasscode();
+  }
+
+  /**
+   * 更改管理者密碼 (嚴格限校長、學輔主任、生教組長操作)
+   */
+  updateAdminPasscode(currentCode, newCode) {
+    const curUser = this.getCurrentUser();
+    if (!this.canChangeAdminPasscode(curUser)) {
+      return {
+        success: false,
+        message: '🔒 權限不足！管理者密碼僅限「校長、學輔主任、生教組長」更改。'
+      };
+    }
+
+    if (!this.verifyAdminPasscode(currentCode)) {
+      return {
+        success: false,
+        message: '❌ 原管理者密碼輸入錯誤，請重新確認！'
+      };
+    }
+
+    const trimmedNew = String(newCode || '').trim();
+    if (trimmedNew.length < 3) {
+      return {
+        success: false,
+        message: '⚠️ 新密碼長度至少需為 3 個字元！'
+      };
+    }
+
+    if (/\s/.test(trimmedNew)) {
+      return {
+        success: false,
+        message: '⚠️ 新密碼不可包含空白字元！'
+      };
+    }
+
+    this.safeSetItem(STORAGE_KEY_ADMIN_PASSCODE, trimmedNew);
+    if (typeof CONFIG !== 'undefined') {
+      CONFIG.ADMIN_PASSCODE = trimmedNew;
+    }
+
+    // 同步至 Google 試算表後端 (若雲端腳本已支援)
+    this.syncAdminPasscodeToGas(trimmedNew, curUser);
+
+    return {
+      success: true,
+      message: `✅ 管理者密碼已由【${curUser.name}】成功更新！後續登入管理中心請使用新密碼。`
+    };
+  }
+
   getUserById(userId) {
     return this.users.find(u => u.id === userId) || null;
   }
@@ -6626,6 +7196,10 @@ class StorageManager {
 
     if (updatedData.name !== undefined) user.name = updatedData.name.trim();
     if (updatedData.gradeClass !== undefined) user.gradeClass = updatedData.gradeClass.trim();
+    if (updatedData.seatNo !== undefined) {
+      const s = String(updatedData.seatNo || '').trim();
+      user.seatNo = s ? s.padStart(2, '0') : '';
+    }
     if (updatedData.role !== undefined) user.role = updatedData.role;
     if (updatedData.eggSeries !== undefined) user.eggSeries = updatedData.eggSeries;
     if (updatedData.totalExp !== undefined) user.totalExp = Math.max(0, Math.floor(Number(updatedData.totalExp) || 0));
@@ -6646,6 +7220,7 @@ class StorageManager {
     }
 
     this.save();
+    this.syncUpdateUserToGas(user);
     return user;
   }
 
@@ -6758,7 +7333,7 @@ class StorageManager {
    */
   setGasApiUrl(url) {
     this.gasUrl = (url || '').trim();
-    localStorage.setItem(STORAGE_KEY_GAS_URL, this.gasUrl);
+    this.safeSetItem(STORAGE_KEY_GAS_URL, this.gasUrl);
     if (typeof CONFIG !== 'undefined') {
       CONFIG.GAS_API_URL = this.gasUrl;
     }
@@ -6803,23 +7378,52 @@ class StorageManager {
         // 1. 同步全校大數據
         if (res.schoolStats) {
           this.cloudStats = res.schoolStats;
-          localStorage.setItem(STORAGE_KEY_CLOUD_STATS, JSON.stringify(this.cloudStats));
+          this.safeSetItem(STORAGE_KEY_CLOUD_STATS, JSON.stringify(this.cloudStats));
         }
 
-        // 2. 合併雲端使用者名冊
+        // 1.5 若雲端後端回傳自訂管理者密碼，同步至本機
+        if (res.adminPasscode && typeof res.adminPasscode === 'string' && res.adminPasscode.trim().length >= 3) {
+          const remoteCode = res.adminPasscode.trim();
+          this.safeSetItem(STORAGE_KEY_ADMIN_PASSCODE, remoteCode);
+          if (typeof CONFIG !== 'undefined') {
+            CONFIG.ADMIN_PASSCODE = remoteCode;
+          }
+        }
+
+        // 2. 合併雲端使用者名冊 (自動略過舊版測試帳號：晴晴、睿睿、涵涵，並正規化教師 ID)
         if (Array.isArray(res.users) && res.users.length > 0) {
-          res.users.forEach(remoteUser => {
-            const localIdx = this.users.findIndex(u => u.id === remoteUser.id);
+          const idAliasMap = {
+            adm_teacher: 'tch_001',
+            adm_general_teacher: 'tch_general'
+          };
+          res.users.forEach(rawRemoteUser => {
+            if (this.isLegacyDemoUser(rawRemoteUser)) return; // 略過晴晴、睿睿、涵涵
+
+            const normalizedId = idAliasMap[rawRemoteUser.id] || rawRemoteUser.id;
+            const remoteUser = this.normalizeUser({ ...rawRemoteUser, id: normalizedId });
+            if (!remoteUser) return;
+
+            const localIdx = this.users.findIndex(u =>
+              u.id === remoteUser.id ||
+              (u.role === 'student' && remoteUser.role === 'student' && u.name === remoteUser.name && u.gradeClass === remoteUser.gradeClass)
+            );
             if (localIdx >= 0) {
-              // 比較經驗值與日期，保留最新進度
+              // 比較經驗值與日期，保留最新進度與座號資訊
               const localUser = this.users[localIdx];
               if ((remoteUser.totalExp || 0) >= (localUser.totalExp || 0)) {
-                this.users[localIdx] = { ...localUser, ...remoteUser };
+                this.users[localIdx] = this.normalizeUser({
+                  ...localUser,
+                  ...remoteUser,
+                  id: localUser.id,
+                  seatNo: remoteUser.seatNo || localUser.seatNo || '',
+                  logs: Array.isArray(localUser.logs) ? localUser.logs : []
+                });
               }
             } else {
               this.users.push(remoteUser);
             }
           });
+          this.purgeLegacyDemoUsers();
           this.save();
         }
 
@@ -6887,7 +7491,7 @@ class StorageManager {
         this.cloudConnected = true;
         if (res.schoolStats) {
           this.cloudStats = res.schoolStats;
-          localStorage.setItem(STORAGE_KEY_CLOUD_STATS, JSON.stringify(this.cloudStats));
+          this.safeSetItem(STORAGE_KEY_CLOUD_STATS, JSON.stringify(this.cloudStats));
         }
         this.triggerSyncCallbacks({ type: 'logAdded', data: res });
       }
@@ -6927,6 +7531,28 @@ class StorageManager {
       });
     } catch (e) {
       console.warn('Sync update user to GAS failed:', e);
+    }
+  }
+
+  /**
+   * 同步管理者密碼變更至 Google 試算表後端 (僅校長、學輔主任、生教組長觸發)
+   */
+  async syncAdminPasscodeToGas(newPasscode, operatorUser) {
+    if (!this.gasUrl || !newPasscode || !this.canChangeAdminPasscode(operatorUser)) return;
+    try {
+      const payload = {
+        action: 'updatePasscode',
+        passcode: newPasscode,
+        operatorRole: operatorUser.role,
+        operatorName: operatorUser.name
+      };
+      await fetch(this.gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      console.warn('Sync admin passcode to GAS failed:', e);
     }
   }
 
@@ -7040,24 +7666,61 @@ if (typeof window !== 'undefined') {
  * 100% 串接演算法、渲染器、音效與儲存引擎
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootShanglinApp() {
+  if (window.__shanglinAppBooted) return;
+  window.__shanglinAppBooted = true;
+
+  // 確保全域管理器皆已就緒
+  if (!window.storageManager && typeof StorageManager !== 'undefined') {
+    window.storageManager = new StorageManager();
+  }
+  if (typeof storageManager === 'undefined' || !storageManager) {
+    storageManager = window.storageManager;
+  }
+  if (!window.petRenderer && typeof PetRenderer !== 'undefined') {
+    window.petRenderer = new PetRenderer();
+  }
+  if (typeof petRenderer === 'undefined' || !petRenderer) {
+    petRenderer = window.petRenderer;
+  }
+  if (!window.treeRenderer && typeof TreeRenderer !== 'undefined') {
+    window.treeRenderer = new TreeRenderer();
+  }
+  if (typeof treeRenderer === 'undefined' || !treeRenderer) {
+    treeRenderer = window.treeRenderer;
+  }
+  if (!window.soundEngine && typeof SoundEngine !== 'undefined') {
+    window.soundEngine = new SoundEngine();
+  }
+  if (typeof soundEngine === 'undefined' || !soundEngine) {
+    soundEngine = window.soundEngine;
+  }
+
   // 全域狀態
-  window.currentStudent = storageManager.getCurrentUser();
+  window.currentStudent = storageManager ? storageManager.getCurrentUser() : null;
   let currentHealthScope = 'personal'; // 'personal' | 'school'
   let currentCompendiumFilter = 'all';
 
-  // 初始化各模組
-  initHeader();
-  initTabs();
-  initPetHub();
-  initWorkoutLogger();
-  initHealthDashboard();
-  initCompendium();
-  initSimulationLab();
-  initModals();
+  const safeRun = (label, fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error(`[Shanglin] ${label} error:`, err);
+    }
+  };
+
+  // 初始化各模組 (獨立隔離錯誤，避免單一區塊影響按鈕與神寵顯示)
+  safeRun('initHeader', initHeader);
+  safeRun('initTabs', initTabs);
+  safeRun('initPetHub', initPetHub);
+  safeRun('initWorkoutLogger', initWorkoutLogger);
+  safeRun('initHealthDashboard', initHealthDashboard);
+  safeRun('initCompendium', initCompendium);
+  safeRun('initSimulationLab', initSimulationLab);
+  safeRun('initModals', initModals);
 
   // 初始渲染
-  renderAllViews();
+  safeRun('renderAllViews', renderAllViews);
 
   /**
    * 1. 頂部導航列與使用者狀態
@@ -7162,7 +7825,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isAdmin) {
         classEl.textContent = `${student.gradeClass || ''} (${roleMeta.name})`;
       } else {
-        classEl.textContent = `${student.gradeClass || ''}`;
+        const seatLabel = student.seatNo ? ` ${student.seatNo}號` : '';
+        classEl.textContent = `${student.gradeClass || ''}${seatLabel}`;
       }
     }
 
@@ -7410,10 +8074,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 餵食盤球球數值
-    document.getElementById('feed-ball-endurance').textContent = `${abilities.endurance.toFixed(1)}`;
-    document.getElementById('feed-ball-strength').textContent = `${abilities.strength.toFixed(1)}`;
-    document.getElementById('feed-ball-agility').textContent = `${abilities.agility.toFixed(1)}`;
-    document.getElementById('feed-ball-coordination').textContent = `${abilities.coordination.toFixed(1)}`;
+    const fbEnd = document.getElementById('feed-ball-endurance');
+    const fbStr = document.getElementById('feed-ball-strength');
+    const fbAgi = document.getElementById('feed-ball-agility');
+    const fbCoo = document.getElementById('feed-ball-coordination');
+    if (fbEnd) fbEnd.textContent = `${Number(abilities.endurance || 0).toFixed(1)}`;
+    if (fbStr) fbStr.textContent = `${Number(abilities.strength || 0).toFixed(1)}`;
+    if (fbAgi) fbAgi.textContent = `${Number(abilities.agility || 0).toFixed(1)}`;
+    if (fbCoo) fbCoo.textContent = `${Number(abilities.coordination || 0).toFixed(1)}`;
   }
 
   function handleFeedPet(abilityKey) {
@@ -8269,17 +8937,43 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // 學生鎖定模式：註冊新帳號通道
+    // 學生鎖定模式：開啟學生名單與新增名單彈窗
     const lockRegBtn = document.getElementById('btn-student-lock-register');
     if (lockRegBtn) {
       lockRegBtn.addEventListener('click', () => {
         document.getElementById('user-switch-modal')?.classList.remove('active');
         if (window.soundEngine) window.soundEngine.playPop();
-        openDedicatedRegisterModal();
+        openDedicatedRegisterModal('roster-list');
       });
     }
 
-    // 專屬新使用者註冊表單
+    // 學生名單彈窗：分頁切換 (已建置學生名單 / 新增名單)
+    const rosterTabs = document.querySelectorAll('#roster-modal-tabs .roster-tab-btn');
+    rosterTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.dataset.rosterTab;
+        switchRosterModalTab(targetTab);
+        if (window.soundEngine) window.soundEngine.playPop();
+      });
+    });
+
+    // 「立即新增名單」快捷按鈕
+    const jumpToAddBtn = document.getElementById('btn-jump-to-add-roster');
+    if (jumpToAddBtn) {
+      jumpToAddBtn.addEventListener('click', () => {
+        switchRosterModalTab('roster-add');
+        if (window.soundEngine) window.soundEngine.playPop();
+        setTimeout(() => document.getElementById('ded-reg-name')?.focus(), 80);
+      });
+    }
+
+    // 學生名單彈窗：搜尋即時過濾
+    const rosterSearchInput = document.getElementById('roster-search-input');
+    if (rosterSearchInput) {
+      rosterSearchInput.addEventListener('input', () => renderRosterModalGrid());
+    }
+
+    // 專屬新使用者註冊 (新增名單) 表單
     const dedForm = document.getElementById('dedicated-register-form');
     if (dedForm) {
       const petCards = document.querySelectorAll('#ded-reg-pet-grid .pet-select-card');
@@ -8296,16 +8990,35 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const name = document.getElementById('ded-reg-name').value.trim();
         const gradeClass = document.getElementById('ded-reg-class').value.trim();
+        const seatNo = (document.getElementById('ded-reg-seat')?.value || '').trim();
         const role = document.getElementById('ded-reg-role').value;
         const eggSeries = document.querySelector('input[name="ded_egg_series"]:checked')?.value || 'flame';
 
         if (!name) return;
 
-        const newUser = storageManager.registerUser({ name, gradeClass, role, eggSeries });
+        // 防止重複註冊同班同名學生
+        const duplicate = (storageManager.users || []).find(u =>
+          u.role === role && u.name === name && u.gradeClass === gradeClass
+        );
+        if (duplicate) {
+          if (confirm(`名單中已存在【${gradeClass} ${name}】！\n要直接登入該帳號嗎？`)) {
+            storageManager.setCurrentUser(duplicate.id);
+            document.getElementById('user-register-modal')?.classList.remove('active');
+            if (window.soundEngine) window.soundEngine.playSparkle();
+            renderAllViews();
+          }
+          return;
+        }
+
+        // 安全性防呆：公開註冊表單禁止建立最高管理職
+        const safeRole = ['student', 'teacher', 'general_teacher'].includes(role) ? role : 'student';
+
+        const newUser = storageManager.registerUser({ name, gradeClass, seatNo, role: safeRole, eggSeries });
         dedForm.reset();
         document.getElementById('user-register-modal')?.classList.remove('active');
         if (window.soundEngine) window.soundEngine.playSparkle();
-        alert(`歡迎新${role === 'student' ? '同學' : '師長'}【${name}】加入上林神寵運動養成體系！🐣✨\n已為您配置專屬守護神寵，初始無經驗值，隨時可以自由更換神寵！`);
+        const seatMsg = newUser.seatNo ? ` ${newUser.seatNo}號` : '';
+        alert(`歡迎新${safeRole === 'student' ? '同學' : '師長'}【${gradeClass}${seatMsg} ${name}】加入上林神寵運動養成體系！🐣✨\n已新增至全校名單並配置專屬守護神寵，隨時可以自由更換神寵！`);
         renderAllViews();
       });
     }
@@ -8313,21 +9026,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // 學生鎖定模式：通關密碼解鎖通道
     const unlockBtn = document.getElementById('btn-submit-unlock');
     const unlockInput = document.getElementById('admin-unlock-passcode');
+    const unlockRoleSelect = document.getElementById('admin-unlock-role');
     const unlockErrorHint = document.getElementById('unlock-error-hint');
 
     function submitUnlock() {
       const code = (unlockInput?.value || '').trim();
-      if (code === CONFIG.ADMIN_PASSCODE) {
+      if (storageManager.verifyAdminPasscode(code)) {
         if (unlockErrorHint) unlockErrorHint.style.display = 'none';
         if (window.soundEngine) window.soundEngine.playSparkle();
-        // 解鎖成功：切換至校長管理帳號，開啟全校綜整管理中心
-        storageManager.setCurrentUser('adm_principal');
+        // 解鎖成功：切換至選擇的師長身分，開啟全校綜整管理中心
+        const targetAdminId = (unlockRoleSelect && unlockRoleSelect.value) ? unlockRoleSelect.value : 'adm_principal';
+        if (!storageManager.setCurrentUser(targetAdminId)) {
+          storageManager.setCurrentUser('adm_principal');
+        }
         window.currentStudent = storageManager.getCurrentUser();
         renderAllViews();
         openAdminDashboard();
       } else {
         if (unlockErrorHint) {
-          unlockErrorHint.textContent = '❌ 通關密碼錯誤！請輸入正確的師長管理密碼 (預設: 888)';
+          unlockErrorHint.textContent = '❌ 通關密碼錯誤！請輸入正確的管理者密碼（若忘記密碼請洽校長、學輔主任或生教組長）';
           unlockErrorHint.style.display = 'block';
         }
         if (window.soundEngine) window.soundEngine.playPurr();
@@ -8340,6 +9057,71 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter') {
           e.preventDefault();
           submitUnlock();
+        }
+      });
+    }
+
+    // 管理者密碼變更表單切換與提交 (僅限校長、學輔主任、生教組長)
+    const togglePassBtn = document.getElementById('btn-toggle-passcode-form');
+    const passCollapse = document.getElementById('admin-passcode-collapse');
+    const cancelPassBtn = document.getElementById('btn-cancel-passcode');
+    const changePassForm = document.getElementById('admin-change-passcode-form');
+    const passFeedback = document.getElementById('passcode-change-feedback');
+
+    if (togglePassBtn && passCollapse) {
+      togglePassBtn.addEventListener('click', () => {
+        if (!storageManager.isCurrentUserPasswordManager()) {
+          alert('🔒 權限不足！管理者密碼僅提供「校長、學輔主任、生教組長」更改。');
+          return;
+        }
+        const isHidden = passCollapse.style.display === 'none';
+        passCollapse.style.display = isHidden ? 'block' : 'none';
+        togglePassBtn.innerHTML = isHidden ? '✕ 收起密碼設定' : '🔐 更改管理者密碼';
+        if (passFeedback) passFeedback.style.display = 'none';
+      });
+    }
+
+    if (cancelPassBtn && passCollapse) {
+      cancelPassBtn.addEventListener('click', () => {
+        passCollapse.style.display = 'none';
+        if (togglePassBtn) togglePassBtn.innerHTML = '🔐 更改管理者密碼';
+        if (changePassForm) changePassForm.reset();
+        if (passFeedback) passFeedback.style.display = 'none';
+      });
+    }
+
+    if (changePassForm) {
+      changePassForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const oldCode = document.getElementById('passcode-old-input')?.value || '';
+        const newCode = document.getElementById('passcode-new-input')?.value || '';
+        const confirmCode = document.getElementById('passcode-confirm-input')?.value || '';
+
+        if (newCode.trim() !== confirmCode.trim()) {
+          if (passFeedback) {
+            passFeedback.style.color = '#D90429';
+            passFeedback.textContent = '❌ 兩次輸入的新密碼不一致，請重新確認！';
+            passFeedback.style.display = 'block';
+          }
+          if (window.soundEngine) window.soundEngine.playPurr();
+          return;
+        }
+
+        const result = storageManager.updateAdminPasscode(oldCode, newCode);
+        if (passFeedback) {
+          passFeedback.style.color = result.success ? '#2D6A4F' : '#D90429';
+          passFeedback.textContent = result.message;
+          passFeedback.style.display = 'block';
+        }
+
+        if (result.success) {
+          if (window.soundEngine) window.soundEngine.playSparkle();
+          changePassForm.reset();
+          alert(result.message);
+          if (passCollapse) passCollapse.style.display = 'none';
+          if (togglePassBtn) togglePassBtn.innerHTML = '🔐 更改管理者密碼';
+        } else {
+          if (window.soundEngine) window.soundEngine.playPurr();
         }
       });
     }
@@ -8384,24 +9166,34 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // 新增註冊表單提交
+    // 新增註冊表單提交 (管理中心內建)
     if (registerForm) {
       registerForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('reg-name').value.trim();
         const gradeClass = document.getElementById('reg-grade-class').value.trim();
+        const seatNo = (document.getElementById('reg-seat-no')?.value || '').trim();
         const role = document.getElementById('reg-role').value;
         const eggSeries = document.getElementById('reg-egg-series').value;
 
         if (!name) return;
 
-        const newUser = storageManager.registerUser({ name, gradeClass, role, eggSeries });
+        // 管理員新增帳號時維持管理員登入身分，方便連續建立多位學生
+        const newUser = storageManager.registerUser({
+          name,
+          gradeClass,
+          seatNo,
+          role,
+          eggSeries,
+          switchImmediately: false
+        });
         registerForm.reset();
         if (regCollapse) regCollapse.style.display = 'none';
         if (toggleRegBtn) toggleRegBtn.innerHTML = '<span>➕</span> 註冊新學童 / 師長';
 
         if (window.soundEngine) window.soundEngine.playSparkle();
-        alert(`已成功建立新帳號【${name}】(${gradeClass})！🐣`);
+        const seatLabel = newUser.seatNo ? ` ${newUser.seatNo}號` : '';
+        alert(`已成功建立新帳號【${name}】(${gradeClass}${seatLabel})！🐣`);
         renderAllViews();
         if (storageManager.isCurrentUserAdmin()) {
           openAdminDashboard();
@@ -8445,13 +9237,151 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  let currentRosterGradeFilter = 'all';
+
   /**
-   * 開啟專屬新使用者註冊彈窗
+   * 切換「學生名單 / 新增名單」彈窗分頁
    */
-  function openDedicatedRegisterModal() {
+  function switchRosterModalTab(tabName) {
+    const listPanel = document.getElementById('roster-list-panel');
+    const addPanel = document.getElementById('roster-add-panel');
+    document.querySelectorAll('#roster-modal-tabs .roster-tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.rosterTab === tabName);
+    });
+    if (listPanel) listPanel.style.display = tabName === 'roster-list' ? 'block' : 'none';
+    if (addPanel) addPanel.style.display = tabName === 'roster-add' ? 'block' : 'none';
+  }
+
+  /**
+   * 學生名單排序輔助：依年級 (一~六年) 與座號排序
+   */
+  function getGradeOrderScore(gradeClass) {
+    const map = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
+    if (!gradeClass) return 99;
+    const firstChar = gradeClass.charAt(0);
+    if (map[firstChar]) return map[firstChar];
+    const numMatch = gradeClass.match(/\d+/);
+    return numMatch ? parseInt(numMatch[0], 10) : 50;
+  }
+
+  /**
+   * 渲染「已建置學生名單」卡片清單 (支援年級篩選與即時搜尋)
+   */
+  function renderRosterModalGrid() {
+    const grid = document.getElementById('roster-student-grid');
+    const pillsContainer = document.getElementById('roster-grade-pills');
+    const countBadge = document.getElementById('roster-total-count');
+    if (!grid) return;
+
+    const students = (storageManager.users || [])
+      .filter(u => u.role === 'student')
+      .sort((a, b) => {
+        const gDiff = getGradeOrderScore(a.gradeClass) - getGradeOrderScore(b.gradeClass);
+        if (gDiff !== 0) return gDiff;
+        const cDiff = (a.gradeClass || '').localeCompare(b.gradeClass || '', 'zh-Hant');
+        if (cDiff !== 0) return cDiff;
+        return (parseInt(a.seatNo || '99', 10) || 99) - (parseInt(b.seatNo || '99', 10) || 99);
+      });
+
+    if (countBadge) countBadge.textContent = students.length;
+
+    // 動態更新年級班級快篩按鈕 (確保任何新增班級也能被篩選)
+    if (pillsContainer) {
+      const baseClasses = ['一年甲班', '二年甲班', '三年甲班', '四年甲班', '五年甲班', '六年甲班'];
+      const extraClasses = Array.from(new Set(students.map(s => s.gradeClass).filter(c => c && !baseClasses.includes(c))));
+      const allClasses = [...baseClasses.filter(c => students.some(s => s.gradeClass === c)), ...extraClasses];
+
+      if (currentRosterGradeFilter !== 'all' && !allClasses.includes(currentRosterGradeFilter)) {
+        currentRosterGradeFilter = 'all';
+      }
+
+      pillsContainer.innerHTML = `
+        <button type="button" class="roster-grade-pill ${currentRosterGradeFilter === 'all' ? 'active' : ''}" data-grade="all">全部 (${students.length})</button>
+        ${allClasses.map(cls => {
+          const clsCount = students.filter(s => s.gradeClass === cls).length;
+          return `<button type="button" class="roster-grade-pill ${currentRosterGradeFilter === cls ? 'active' : ''}" data-grade="${cls}">${cls} (${clsCount})</button>`;
+        }).join('')}
+      `;
+
+      pillsContainer.querySelectorAll('.roster-grade-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          currentRosterGradeFilter = pill.dataset.grade || 'all';
+          if (window.soundEngine) window.soundEngine.playPop();
+          renderRosterModalGrid();
+        });
+      });
+    }
+
+    const keyword = (document.getElementById('roster-search-input')?.value || '').trim().toLowerCase();
+    const filtered = students.filter(s => {
+      if (currentRosterGradeFilter !== 'all' && s.gradeClass !== currentRosterGradeFilter) return false;
+      if (keyword) {
+        const matchName = (s.name || '').toLowerCase().includes(keyword);
+        const matchClass = (s.gradeClass || '').toLowerCase().includes(keyword);
+        const matchSeat = (s.seatNo || '').toLowerCase().includes(keyword);
+        if (!matchName && !matchClass && !matchSeat) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 26px 12px; color: var(--text-subtle); font-size: 13px;">
+          找不到符合條件的學生，可點擊下方「➕ 立即新增名單」建立帳號 🐣
+        </div>
+      `;
+      return;
+    }
+
+    const currentUid = window.currentStudent?.id;
+    const icons = { flame: '🔥', wave: '🌊', forest: '🌿', sky: '☁️', shadow: '🔮' };
+
+    grid.innerHTML = filtered.map(s => {
+      const isCurrent = s.id === currentUid;
+      const seatText = s.seatNo ? `${s.seatNo}號` : '';
+      return `
+        <button type="button" class="roster-student-card ${isCurrent ? 'is-current' : ''}" data-student-id="${s.id}">
+          <div class="roster-card-top">
+            <span class="roster-card-class-tag">${s.gradeClass || '學童'}</span>
+            <span class="roster-card-egg">${icons[s.eggSeries] || '🥚'}</span>
+          </div>
+          <div class="roster-card-name-row">
+            ${seatText ? `<span class="roster-card-seat">${seatText}</span>` : ''}
+            <span class="roster-card-name">${s.name}</span>
+          </div>
+          <div class="roster-card-foot">
+            <span>${s.totalExp || 0} EXP</span>
+            <span style="color: var(--sakura-pink); font-weight: 800;">${isCurrent ? '⭐ 使用中' : '點此登入 →'}</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    // 點擊任一學生卡片即登入該學生
+    grid.querySelectorAll('.roster-student-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const uid = card.dataset.studentId;
+        if (storageManager.setCurrentUser(uid)) {
+          window.currentStudent = storageManager.getCurrentUser();
+          document.getElementById('user-register-modal')?.classList.remove('active');
+          if (window.soundEngine) window.soundEngine.playSparkle();
+          renderAllViews();
+        }
+      });
+    });
+  }
+
+  /**
+   * 開啟專屬學生名單與新使用者註冊彈窗
+   */
+  function openDedicatedRegisterModal(defaultTab = 'roster-list') {
     const modal = document.getElementById('user-register-modal');
     if (!modal) return;
     document.getElementById('dedicated-register-form')?.reset();
+
+    const searchInput = document.getElementById('roster-search-input');
+    if (searchInput) searchInput.value = '';
+    currentRosterGradeFilter = 'all';
 
     // 預設選中第一個神寵角色
     const petCards = document.querySelectorAll('#ded-reg-pet-grid .pet-select-card');
@@ -8461,6 +9391,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (radio) radio.checked = (idx === 0);
     });
 
+    renderRosterModalGrid();
+    switchRosterModalTab(defaultTab);
     modal.classList.add('active');
   }
 
@@ -8568,6 +9500,35 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.toggle('active', btn.dataset.adminId === current.id);
     });
 
+    // 管理者密碼變更權限狀態更新 (僅限校長、學輔主任、生教組長可更改)
+    const canChangePass = storageManager.isCurrentUserPasswordManager();
+    const passBar = document.getElementById('admin-passcode-security-bar');
+    const passPermStatus = document.getElementById('admin-passcode-permission-status');
+    const togglePassBtn = document.getElementById('btn-toggle-passcode-form');
+    const passCollapse = document.getElementById('admin-passcode-collapse');
+    const passFeedback = document.getElementById('passcode-change-feedback');
+
+    if (passBar) {
+      passBar.classList.toggle('is-locked', !canChangePass);
+    }
+    if (passPermStatus) {
+      if (canChangePass) {
+        passPermStatus.innerHTML = `🔐 管理者密碼設定（目前身分 <strong>${current.name}</strong> 具備更改權限）`;
+      } else {
+        passPermStatus.innerHTML = `🔒 管理者密碼僅提供「校長、學輔主任、生教組長」更改（目前身分：<strong>${current.name}</strong> 無更改權限）`;
+      }
+    }
+    if (togglePassBtn) {
+      togglePassBtn.style.display = canChangePass ? 'inline-flex' : 'none';
+      togglePassBtn.innerHTML = '🔐 更改管理者密碼';
+    }
+    if (passCollapse) {
+      passCollapse.style.display = 'none';
+    }
+    if (passFeedback) {
+      passFeedback.style.display = 'none';
+    }
+
     // 統計數據
     const users = storageManager.users || [];
     const totalCount = users.length;
@@ -8606,7 +9567,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (keyword) {
         const matchName = u.name.toLowerCase().includes(keyword);
         const matchClass = (u.gradeClass || '').toLowerCase().includes(keyword);
-        if (!matchName && !matchClass) return false;
+        const matchSeat = (u.seatNo || '').toLowerCase().includes(keyword);
+        if (!matchName && !matchClass && !matchSeat) return false;
       }
       return true;
     });
@@ -8646,7 +9608,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span class="admin-user-name" title="${u.name}">${u.name}</span>
                   <span class="admin-user-role-tag role-${u.role}">${roleConfig.badge}</span>
                 </div>
-                <div class="admin-user-class-sub">${u.gradeClass}</div>
+                <div class="admin-user-class-sub">${u.gradeClass}${u.seatNo ? ` · ${u.seatNo}號` : ''}</div>
               </div>
             </div>
 
@@ -8758,15 +9720,21 @@ document.addEventListener('DOMContentLoaded', () => {
    * 10. 全局視圖重繪
    */
   function renderAllViews() {
-    window.currentStudent = storageManager.getCurrentUser();
-    updateHeader();
-    renderPetHub();
-    updateWorkoutPreview();
-    renderWorkoutLogsTable();
-    renderHealthDashboard();
-    renderCompendium();
+    window.currentStudent = storageManager ? storageManager.getCurrentUser() : null;
+    safeRun('updateHeader', updateHeader);
+    safeRun('renderPetHub', renderPetHub);
+    safeRun('updateWorkoutPreview', updateWorkoutPreview);
+    safeRun('renderWorkoutLogsTable', renderWorkoutLogsTable);
+    safeRun('renderHealthDashboard', renderHealthDashboard);
+    safeRun('renderCompendium', renderCompendium);
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootShanglinApp);
+} else {
+  bootShanglinApp();
+}
 
 </script>
 </body>
