@@ -2803,6 +2803,280 @@ body::before {
   }
 }
 
+/* ========================================================================
+   全校每日／區間運動紀錄統計報表 (School Daily / Range Sports Report)
+   ======================================================================== */
+.school-report-card {
+  margin-bottom: 20px;
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid var(--peach-pink);
+  border-radius: 24px;
+  box-shadow: var(--shadow-marshmallow);
+}
+
+.report-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.report-export-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.report-presets-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.report-preset-btn {
+  border: 1.5px solid var(--peach-pink);
+  background: #FFFFFF;
+  color: var(--text-dark);
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.report-preset-btn:hover {
+  border-color: var(--sakura-pink);
+  color: var(--sakura-pink);
+  transform: translateY(-1px);
+}
+
+.report-preset-btn.active {
+  background: linear-gradient(135deg, var(--sakura-pink), #FF9AA2);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(255, 117, 143, 0.3);
+}
+
+.report-filter-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--warm-cream);
+  border: 1.5px dashed var(--peach-pink);
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+.report-date-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.report-date-input {
+  width: auto !important;
+  padding: 6px 10px !important;
+  font-size: 13px !important;
+}
+
+.report-class-select {
+  width: auto !important;
+  min-width: 135px;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+
+.report-search-box {
+  flex: 1;
+  min-width: 170px;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+
+.report-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.report-kpi-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF7FA 100%);
+  border: 1.5px solid var(--peach-light);
+  border-radius: 16px;
+}
+
+.report-kpi-pill .rk-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-subtle);
+}
+
+.report-kpi-pill .rk-val {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.report-view-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 5px;
+  background: var(--peach-light);
+  border-radius: 14px;
+  flex-wrap: wrap;
+}
+
+.report-view-tab-btn {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-subtle);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.report-view-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--sakura-pink);
+  box-shadow: 0 3px 10px rgba(255, 117, 143, 0.2);
+}
+
+.report-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1.5px solid var(--peach-light);
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.cute-report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 580px;
+}
+
+.cute-report-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(135deg, #FFF0F5 0%, #F4EEFF 100%);
+  color: var(--text-dark);
+  font-weight: 800;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--peach-pink);
+  white-space: nowrap;
+}
+
+.cute-report-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #F7E8EC;
+  color: var(--text-dark);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cute-report-table tbody tr:hover {
+  background: #FFF9FB;
+}
+
+.report-rate-bar-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.report-rate-track {
+  width: 66px;
+  height: 8px;
+  background: #F3E5EA;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.report-rate-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sakura-pink), var(--mint-green));
+  border-radius: 99px;
+}
+
+.report-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.report-status-chip.is-active {
+  background: rgba(82, 183, 136, 0.18);
+  color: #2D6A4F;
+}
+
+.report-status-chip.is-idle {
+  background: #F3EFEF;
+  color: #8C7A79;
+}
+
+.report-sync-footer {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .school-report-card {
+    padding: 14px 12px;
+  }
+  .report-export-actions {
+    width: 100%;
+  }
+  .report-export-actions button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .report-kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3196,7 +3470,7 @@ body::before {
             <span>👤</span> 個人健康促進成果
           </button>
           <button class="cute-btn cute-btn-outline" id="btn-health-school">
-            <span>🏫</span> 全校/全班健康大數據
+            <span>🏫</span> 全校大數據與每日／區間報表
           </button>
         </div>
 
@@ -3244,6 +3518,152 @@ body::before {
               <span class="kpi-unit">種玩法</span>
             </div>
             <div class="kpi-goal-hint" style="color: var(--lavender-violet);">全方位身心均衡成長</div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             全校每日／區間運動紀錄統計報表 (切換至全校模式時顯示，含一鍵匯出 Excel)
+             ================================================================ -->
+        <div class="marshmallow-card school-report-card" id="school-report-section" style="display: none;">
+          <div class="report-header-row">
+            <div>
+              <h3 style="font-size: 19px; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 8px; margin: 0;">
+                <span>📊</span> 全校每日／區間運動紀錄統計報表
+              </h3>
+              <div id="report-range-subtitle" style="font-size: 12px; color: var(--text-subtle); margin-top: 3px;">
+                可隨時查看「今日全校運動紀錄」或自訂「一段時間區間總紀錄」，並一鍵匯出 Excel 留存
+              </div>
+            </div>
+            <div class="report-export-actions">
+              <button type="button" class="cute-btn cute-btn-outline" id="btn-report-refresh-cloud" style="padding: 7px 14px; font-size: 12px;" title="從 Google 試算表同步最新跨裝置全校打卡紀錄">
+                🔄 同步雲端紀錄
+              </button>
+              <button type="button" class="cute-btn cute-btn-primary" id="btn-report-export-summary" style="padding: 7px 14px; font-size: 12px;" title="匯出區間內全校各生運動總表 (Excel 可直接開啟)">
+                📊 匯出各生總表 Excel
+              </button>
+              <button type="button" class="cute-btn cute-btn-outline" id="btn-report-export-details" style="padding: 7px 14px; font-size: 12px; border-color: var(--mint-green); color: #2D6A4F;" title="匯出區間內逐筆運動打卡明細 (Excel 可直接開啟)">
+                📥 匯出逐筆明細 Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- 快捷區間按鈕列 -->
+          <div class="report-presets-bar" id="report-presets-bar">
+            <button type="button" class="report-preset-btn active" data-preset="today">📅 今天</button>
+            <button type="button" class="report-preset-btn" data-preset="yesterday">📆 昨天</button>
+            <button type="button" class="report-preset-btn" data-preset="this_week">🗓️ 本週</button>
+            <button type="button" class="report-preset-btn" data-preset="last_7_days">⏱️ 最近 7 天</button>
+            <button type="button" class="report-preset-btn" data-preset="this_month">📆 本月</button>
+            <button type="button" class="report-preset-btn" data-preset="this_semester">🎓 本學期</button>
+            <button type="button" class="report-preset-btn" data-preset="all">🌟 全部累積</button>
+          </div>
+
+          <!-- 自訂起訖日期、班級與關鍵字篩選列 -->
+          <div class="report-filter-controls">
+            <div class="report-date-group">
+              <label for="report-start-date">起訖日期：</label>
+              <input type="date" class="cute-input report-date-input" id="report-start-date" />
+              <span style="font-weight: 800; color: var(--sakura-pink);">～</span>
+              <input type="date" class="cute-input report-date-input" id="report-end-date" />
+            </div>
+            <select class="cute-select report-class-select" id="report-class-filter">
+              <option value="all">🏫 全部班級</option>
+            </select>
+            <input type="text" class="cute-input report-search-box" id="report-search-input" placeholder="🔍 搜尋學生姓名或運動項目..." />
+          </div>
+
+          <!-- 區間核心統計摘要 (4 張統計卡) -->
+          <div class="report-kpi-strip">
+            <div class="report-kpi-pill">
+              <span class="rk-label">⏱️ 區間總運動時數</span>
+              <strong class="rk-val" id="report-kpi-total-mins" style="color: var(--sakura-pink);">0 分鐘</strong>
+            </div>
+            <div class="report-kpi-pill">
+              <span class="rk-label">📝 總打卡筆數</span>
+              <strong class="rk-val" id="report-kpi-total-logs" style="color: var(--lavender-violet);">0 筆</strong>
+            </div>
+            <div class="report-kpi-pill">
+              <span class="rk-label">👧 參與運動人數</span>
+              <strong class="rk-val" id="report-kpi-participants" style="color: #2D6A4F;">0 / 30 人 (0%)</strong>
+            </div>
+            <div class="report-kpi-pill">
+              <span class="rk-label">🏅 參與者人均時數</span>
+              <strong class="rk-val" id="report-kpi-avg-mins" style="color: #0077B6;">0 分鐘</strong>
+            </div>
+          </div>
+
+          <!-- 三大檢視分頁切換 -->
+          <div class="report-view-tabs" id="report-view-tabs">
+            <button type="button" class="report-view-tab-btn active" data-report-view="classes">
+              🏫 各班統計排行
+            </button>
+            <button type="button" class="report-view-tab-btn" data-report-view="students">
+              👧 各生區間總紀錄
+            </button>
+            <button type="button" class="report-view-tab-btn" data-report-view="details">
+              📋 逐筆打卡明細 (<span id="report-details-count">0</span>)
+            </button>
+          </div>
+
+          <!-- 視角 1：各班統計排行 -->
+          <div class="report-table-wrap" id="report-panel-classes">
+            <table class="cute-report-table">
+              <thead>
+                <tr>
+                  <th>班級</th>
+                  <th>在籍人數</th>
+                  <th>有運動人數</th>
+                  <th>班級參與率</th>
+                  <th>打卡次數</th>
+                  <th>累積總分鐘數</th>
+                  <th>全班人均分鐘</th>
+                </tr>
+              </thead>
+              <tbody id="report-classes-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- 視角 2：各生區間總紀錄 -->
+          <div class="report-table-wrap" id="report-panel-students" style="display: none;">
+            <table class="cute-report-table">
+              <thead>
+                <tr>
+                  <th>班級</th>
+                  <th>座號</th>
+                  <th>學生姓名</th>
+                  <th>運動狀態</th>
+                  <th>活動天數</th>
+                  <th>打卡次數</th>
+                  <th>累積總分鐘</th>
+                  <th>最常進行項目</th>
+                </tr>
+              </thead>
+              <tbody id="report-students-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- 視角 3：逐筆打卡明細 -->
+          <div class="report-table-wrap" id="report-panel-details" style="display: none;">
+            <table class="cute-report-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>班級</th>
+                  <th>座號</th>
+                  <th>學生姓名</th>
+                  <th>運動項目</th>
+                  <th>時間 (分)</th>
+                  <th>喘度強度</th>
+                  <th>肌力骨骼</th>
+                  <th>獲得 EXP</th>
+                </tr>
+              </thead>
+              <tbody id="report-details-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="report-sync-footer" id="report-sync-footer">
+            💡 資料來源整合本機紀錄與 Google 試算表雲端大數據；點選「匯出 Excel」即可直接用 Microsoft Excel 開啟不亂碼。
           </div>
         </div>
 
@@ -3565,6 +3985,9 @@ body::before {
           </select>
           <input type="text" class="cute-input" id="admin-user-search" placeholder="🔍 搜尋學童姓名或班級..." style="flex: 1; min-width: 160px;" />
         </div>
+        <button type="button" class="cute-btn cute-btn-primary" id="btn-admin-open-school-report" style="padding: 8px 14px; font-size: 13px;">
+          <span>📊</span> 全校運動報表
+        </button>
         <button class="cute-btn cute-btn-outline" id="btn-toggle-register-form">
           <span>➕</span> 註冊新學童 / 師長
         </button>
@@ -6584,6 +7007,7 @@ const STORAGE_KEY_USERS = 'shanglin_pet_users_v4';
 const STORAGE_KEY_CURRENT_USER_ID = 'shanglin_pet_current_uid_v4';
 const STORAGE_KEY_GAS_URL = 'shanglin_pet_gas_url_v4';
 const STORAGE_KEY_CLOUD_STATS = 'shanglin_pet_cloud_stats_v4';
+const STORAGE_KEY_CLOUD_LOGS = 'shanglin_pet_cloud_logs_v4';
 const STORAGE_KEY_ADMIN_PASSCODE = 'shanglin_pet_admin_passcode_v4';
 const STORAGE_KEY_ROSTER_VERSION = 'shanglin_pet_roster_ver_2026_v1';
 
@@ -6594,6 +7018,8 @@ class StorageManager {
     this.currentUserId = null;
     this.gasUrl = (typeof CONFIG !== 'undefined' && CONFIG.GAS_API_URL) || this.safeGetItem(STORAGE_KEY_GAS_URL) || '';
     this.cloudStats = this.safeJsonParse(this.safeGetItem(STORAGE_KEY_CLOUD_STATS), null);
+    this.cloudLogs = this.safeJsonParse(this.safeGetItem(STORAGE_KEY_CLOUD_LOGS), []);
+    if (!Array.isArray(this.cloudLogs)) this.cloudLogs = [];
     this.cloudConnected = false;
     this.isSyncing = false;
     this.onSyncCallbacks = [];
@@ -7279,6 +7705,101 @@ class StorageManager {
   }
 
   /**
+   * 正規化單筆運動紀錄日期 (YYYY-MM-DD)
+   */
+  normalizeDateString(rawDate) {
+    if (!rawDate) return this.getFormattedDate(new Date());
+    const str = String(rawDate).trim();
+    const m = str.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if (m) {
+      return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+    }
+    return str.slice(0, 10);
+  }
+
+  /**
+   * 整合「本機所有使用者紀錄」＋「Google 試算表雲端全校紀錄」並去重
+   * 供網頁版全校每日／區間運動紀錄統計報表與 Excel 匯出使用
+   */
+  getAllSchoolLogs() {
+    const mergedMap = new Map();
+    const userById = new Map();
+    const userByNameClass = new Map();
+
+    (this.users || []).forEach(u => {
+      if (this.isLegacyDemoUser(u)) return;
+      userById.set(u.id, u);
+      if (u.name) {
+        userByNameClass.set(`${u.name}__${u.gradeClass || ''}`, u);
+      }
+    });
+
+    const addNormalizedLog = (rawLog, fallbackUser, source) => {
+      if (!rawLog) return;
+      const userId = String(rawLog.userId || (fallbackUser && fallbackUser.id) || '');
+      const userName = String(rawLog.userName || (fallbackUser && fallbackUser.name) || '未命名');
+      const matchedUser = fallbackUser || userById.get(userId) || userByNameClass.get(`${userName}__${rawLog.gradeClass || ''}`) || null;
+
+      if (matchedUser && this.isLegacyDemoUser(matchedUser)) return;
+      const legacyNames = (typeof CONFIG !== 'undefined' && CONFIG.LEGACY_DEMO_STUDENT_NAMES) || ['晴晴', '睿睿', '涵涵'];
+      if (legacyNames.includes(userName)) return;
+
+      const dateStr = this.normalizeDateString(rawLog.date || rawLog.timestamp);
+      const sportName = String(rawLog.sportName || rawLog.activityName || rawLog.activityCategory || '一般運動');
+      const durationMins = Math.max(0, Number(rawLog.durationMins ?? rawLog.durationMinutes ?? 0) || 0);
+      const exertion = String(rawLog.exertion || 'moderate');
+      const logId = rawLog.id ? String(rawLog.id) : `${userId || userName}_${dateStr}_${sportName}_${durationMins}`;
+
+      const normalized = {
+        id: logId,
+        date: dateStr,
+        timestamp: rawLog.timestamp || dateStr,
+        userId: matchedUser ? matchedUser.id : userId,
+        userName: matchedUser ? matchedUser.name : userName,
+        role: matchedUser ? matchedUser.role : (rawLog.role || 'student'),
+        gradeClass: (matchedUser && matchedUser.gradeClass) || rawLog.gradeClass || '未分類',
+        seatNo: (matchedUser && matchedUser.seatNo) || rawLog.seatNo || '',
+        sportId: rawLog.sportId || rawLog.activityId || '',
+        sportName: sportName,
+        durationMins: durationMins,
+        exertion: exertion,
+        isMuscleBone: !!(rawLog.isMuscleBone === true || rawLog.isMuscleBone === '是'),
+        dailyFinalExp: Number(rawLog.dailyFinalExp || 0),
+        source: source
+      };
+
+      // 以 ID 去重 (若本機與雲端皆有，優先保留資訊較完整者)
+      if (!mergedMap.has(logId)) {
+        mergedMap.set(logId, normalized);
+      } else {
+        const existing = mergedMap.get(logId);
+        if (!existing.seatNo && normalized.seatNo) existing.seatNo = normalized.seatNo;
+        if (!existing.timestamp && normalized.timestamp) existing.timestamp = normalized.timestamp;
+      }
+    };
+
+    // 1. 載入所有本機使用者紀錄
+    (this.users || []).forEach(u => {
+      if (this.isLegacyDemoUser(u)) return;
+      if (Array.isArray(u.logs)) {
+        u.logs.forEach(log => addNormalizedLog(log, u, 'local'));
+      }
+    });
+
+    // 2. 合併 Google 試算表雲端全校紀錄
+    if (Array.isArray(this.cloudLogs)) {
+      this.cloudLogs.forEach(log => addNormalizedLog(log, null, 'cloud'));
+    }
+
+    // 依日期與時間由新到舊排序
+    return Array.from(mergedMap.values()).sort((a, b) => {
+      const cmpDate = (b.date || '').localeCompare(a.date || '');
+      if (cmpDate !== 0) return cmpDate;
+      return String(b.timestamp || b.id).localeCompare(String(a.timestamp || a.id));
+    });
+  }
+
+  /**
    * 全校/全班匯總指標計算 (供健康促進儀表板使用，優先融合 Google 試算表雲端即時大數據)
    */
   getSchoolAggregateMetrics() {
@@ -7379,6 +7900,16 @@ class StorageManager {
         if (res.schoolStats) {
           this.cloudStats = res.schoolStats;
           this.safeSetItem(STORAGE_KEY_CLOUD_STATS, JSON.stringify(this.cloudStats));
+        }
+
+        // 1.2 同步雲端全校運動打卡日誌 (供每日／區間統計報表使用)
+        if (Array.isArray(res.logs)) {
+          const legacyNames = (typeof CONFIG !== 'undefined' && CONFIG.LEGACY_DEMO_STUDENT_NAMES) || ['晴晴', '睿睿', '涵涵'];
+          const legacyIds = (typeof CONFIG !== 'undefined' && CONFIG.LEGACY_DEMO_STUDENT_IDS) || ['std_001', 'std_002', 'std_003'];
+          this.cloudLogs = res.logs.filter(l =>
+            l && !legacyIds.includes(l.userId) && !legacyNames.includes(l.userName)
+          );
+          this.safeSetItem(STORAGE_KEY_CLOUD_LOGS, JSON.stringify(this.cloudLogs));
         }
 
         // 1.5 若雲端後端回傳自訂管理者密碼，同步至本機
@@ -7700,6 +8231,9 @@ function bootShanglinApp() {
   window.currentStudent = storageManager ? storageManager.getCurrentUser() : null;
   let currentHealthScope = 'personal'; // 'personal' | 'school'
   let currentCompendiumFilter = 'all';
+  let currentReportPreset = 'today';
+  let currentReportView = 'classes';
+  let currentRosterGradeFilter = 'all';
 
   const safeRun = (label, fn) => {
     try {
@@ -8403,8 +8937,71 @@ function bootShanglinApp() {
   }
 
   /**
-   * 5. Tab 3: 健康促進指標看板 & 生命樹
+   * 5. Tab 3: 健康促進指標看板 & 生命樹 & 全校每日／區間運動報表
    */
+  function formatLocalDate(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function applyReportPreset(preset) {
+    currentReportPreset = preset;
+    const now = new Date();
+    const todayStr = formatLocalDate(now);
+    let startStr = todayStr;
+    let endStr = todayStr;
+
+    if (preset === 'today') {
+      startStr = todayStr;
+      endStr = todayStr;
+    } else if (preset === 'yesterday') {
+      const yest = new Date(now);
+      yest.setDate(now.getDate() - 1);
+      startStr = formatLocalDate(yest);
+      endStr = startStr;
+    } else if (preset === 'this_week') {
+      const mon = new Date(now);
+      const day = mon.getDay() || 7; // 週一=1, 週日=7
+      mon.setDate(now.getDate() - (day - 1));
+      startStr = formatLocalDate(mon);
+      endStr = todayStr;
+    } else if (preset === 'last_7_days') {
+      const start7 = new Date(now);
+      start7.setDate(now.getDate() - 6);
+      startStr = formatLocalDate(start7);
+      endStr = todayStr;
+    } else if (preset === 'this_month') {
+      const firstOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      startStr = formatLocalDate(firstOfMonth);
+      endStr = todayStr;
+    } else if (preset === 'this_semester') {
+      const m = now.getMonth() + 1;
+      const y = now.getFullYear();
+      if (m >= 2 && m <= 7) {
+        startStr = `${y}-02-01`;
+      } else if (m >= 8) {
+        startStr = `${y}-08-01`;
+      } else {
+        startStr = `${y - 1}-08-01`;
+      }
+      endStr = todayStr;
+    } else if (preset === 'all') {
+      startStr = '';
+      endStr = '';
+    }
+
+    const startInput = document.getElementById('report-start-date');
+    const endInput = document.getElementById('report-end-date');
+    if (startInput) startInput.value = startStr;
+    if (endInput) endInput.value = endStr;
+
+    document.querySelectorAll('#report-presets-bar .report-preset-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.preset === preset);
+    });
+  }
+
   function initHealthDashboard() {
     const togglePersonal = document.getElementById('btn-health-personal');
     const toggleSchool = document.getElementById('btn-health-school');
@@ -8413,7 +9010,7 @@ function bootShanglinApp() {
       togglePersonal.addEventListener('click', () => {
         currentHealthScope = 'personal';
         togglePersonal.classList.add('active');
-        toggleSchool.classList.remove('active');
+        if (toggleSchool) toggleSchool.classList.remove('active');
         if (window.soundEngine) window.soundEngine.playPop();
         renderHealthDashboard();
       });
@@ -8423,11 +9020,513 @@ function bootShanglinApp() {
       toggleSchool.addEventListener('click', () => {
         currentHealthScope = 'school';
         toggleSchool.classList.add('active');
-        togglePersonal.classList.remove('active');
+        if (togglePersonal) togglePersonal.classList.remove('active');
         if (window.soundEngine) window.soundEngine.playPop();
         renderHealthDashboard();
       });
     }
+
+    // 初始化報表日期為「今天」
+    applyReportPreset('today');
+
+    // 快捷區間按鈕
+    document.querySelectorAll('#report-presets-bar .report-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyReportPreset(btn.dataset.preset);
+        if (window.soundEngine) window.soundEngine.playPop();
+        renderSchoolReport();
+      });
+    });
+
+    // 自訂起訖日期、班級、搜尋監聽
+    const startInput = document.getElementById('report-start-date');
+    const endInput = document.getElementById('report-end-date');
+    const classSelect = document.getElementById('report-class-filter');
+    const searchInput = document.getElementById('report-search-input');
+
+    const onCustomDateChange = () => {
+      currentReportPreset = 'custom';
+      document.querySelectorAll('#report-presets-bar .report-preset-btn').forEach(b => b.classList.remove('active'));
+      renderSchoolReport();
+    };
+    if (startInput) startInput.addEventListener('change', onCustomDateChange);
+    if (endInput) endInput.addEventListener('change', onCustomDateChange);
+    if (classSelect) classSelect.addEventListener('change', renderSchoolReport);
+    if (searchInput) searchInput.addEventListener('input', renderSchoolReport);
+
+    // 三大報表視角分頁切換
+    document.querySelectorAll('#report-view-tabs .report-view-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentReportView = btn.dataset.reportView || 'classes';
+        document.querySelectorAll('#report-view-tabs .report-view-tab-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        const pClasses = document.getElementById('report-panel-classes');
+        const pStudents = document.getElementById('report-panel-students');
+        const pDetails = document.getElementById('report-panel-details');
+        if (pClasses) pClasses.style.display = currentReportView === 'classes' ? 'block' : 'none';
+        if (pStudents) pStudents.style.display = currentReportView === 'students' ? 'block' : 'none';
+        if (pDetails) pDetails.style.display = currentReportView === 'details' ? 'block' : 'none';
+        if (window.soundEngine) window.soundEngine.playPop();
+      });
+    });
+
+    // 同步雲端最新紀錄按鈕
+    const refreshCloudBtn = document.getElementById('btn-report-refresh-cloud');
+    if (refreshCloudBtn) {
+      refreshCloudBtn.addEventListener('click', async () => {
+        if (!storageManager.gasUrl) {
+          alert('目前尚未設定 Google 試算表雲端 API 網址，顯示的是本機累積紀錄。');
+          return;
+        }
+        const origHtml = refreshCloudBtn.innerHTML;
+        refreshCloudBtn.disabled = true;
+        refreshCloudBtn.innerHTML = '🔄 同步中...';
+        const res = await storageManager.fetchFromGas();
+        refreshCloudBtn.disabled = false;
+        refreshCloudBtn.innerHTML = origHtml;
+        if (res && res.success) {
+          if (window.soundEngine) window.soundEngine.playSparkle();
+          renderHealthDashboard();
+        } else {
+          alert('雲端連線暫時無法存取，目前顯示最新本機快取紀錄。');
+        }
+      });
+    }
+
+    // 匯出 Excel 按鈕 (各生總表 / 逐筆明細)
+    const exportSummaryBtn = document.getElementById('btn-report-export-summary');
+    const exportDetailsBtn = document.getElementById('btn-report-export-details');
+    if (exportSummaryBtn) {
+      exportSummaryBtn.addEventListener('click', () => {
+        if (window.soundEngine) window.soundEngine.playSparkle();
+        exportSchoolReportSummaryExcel();
+      });
+    }
+    if (exportDetailsBtn) {
+      exportDetailsBtn.addEventListener('click', () => {
+        if (window.soundEngine) window.soundEngine.playSparkle();
+        exportSchoolReportDetailsExcel();
+      });
+    }
+
+    // 管理中心快捷按鈕：直接跳轉全校運動報表
+    const adminOpenReportBtn = document.getElementById('btn-admin-open-school-report');
+    if (adminOpenReportBtn) {
+      adminOpenReportBtn.addEventListener('click', () => {
+        document.getElementById('user-switch-modal')?.classList.remove('active');
+        currentHealthScope = 'school';
+        if (toggleSchool) toggleSchool.classList.add('active');
+        if (togglePersonal) togglePersonal.classList.remove('active');
+        const healthTabBtn = document.querySelector('.tab-nav-btn[data-tab="tab-health"]');
+        if (healthTabBtn) healthTabBtn.click();
+        if (window.soundEngine) window.soundEngine.playPop();
+        setTimeout(() => {
+          document.getElementById('school-report-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      });
+    }
+  }
+
+  function getExertionLabel(exertion) {
+    const map = { light: '輕鬆流汗', moderate: '中等微喘', vigorous: '賣力大喘' };
+    return map[exertion] || exertion || '中等微喘';
+  }
+
+  function getReportRangeMeta() {
+    const startDate = (document.getElementById('report-start-date')?.value || '').trim();
+    const endDate = (document.getElementById('report-end-date')?.value || '').trim();
+    const classFilter = document.getElementById('report-class-filter')?.value || 'all';
+    const keyword = (document.getElementById('report-search-input')?.value || '').trim().toLowerCase();
+
+    let rangeLabel = '全部累積紀錄';
+    let fileTag = '全部累積';
+    if (startDate && endDate) {
+      if (startDate === endDate) {
+        rangeLabel = `單日統計：${startDate}`;
+        fileTag = startDate;
+      } else {
+        rangeLabel = `區間統計：${startDate} ～ ${endDate}`;
+        fileTag = `${startDate}_至_${endDate}`;
+      }
+    } else if (startDate) {
+      rangeLabel = `區間統計：${startDate} 起`;
+      fileTag = `${startDate}_起`;
+    } else if (endDate) {
+      rangeLabel = `區間統計：截至 ${endDate}`;
+      fileTag = `截至_${endDate}`;
+    }
+
+    return { startDate, endDate, classFilter, keyword, rangeLabel, fileTag };
+  }
+
+  function computeSchoolReportData() {
+    const meta = getReportRangeMeta();
+    const allStudents = (storageManager.users || [])
+      .filter(u => u.role === 'student')
+      .sort((a, b) => {
+        const gDiff = getGradeOrderScore(a.gradeClass) - getGradeOrderScore(b.gradeClass);
+        if (gDiff !== 0) return gDiff;
+        const cDiff = (a.gradeClass || '').localeCompare(b.gradeClass || '', 'zh-Hant');
+        if (cDiff !== 0) return cDiff;
+        return (parseInt(a.seatNo || '99', 10) || 99) - (parseInt(b.seatNo || '99', 10) || 99);
+      });
+
+    const allLogs = storageManager.getAllSchoolLogs();
+
+    // 1. 依日期、班級與關鍵字篩選逐筆紀錄
+    const filteredLogs = allLogs.filter(log => {
+      if (meta.startDate && log.date && log.date < meta.startDate) return false;
+      if (meta.endDate && log.date && log.date > meta.endDate) return false;
+      if (meta.classFilter !== 'all' && log.gradeClass !== meta.classFilter) return false;
+      if (meta.keyword) {
+        const hitName = (log.userName || '').toLowerCase().includes(meta.keyword);
+        const hitClass = (log.gradeClass || '').toLowerCase().includes(meta.keyword);
+        const hitSeat = (log.seatNo || '').toLowerCase().includes(meta.keyword);
+        const hitSport = (log.sportName || '').toLowerCase().includes(meta.keyword);
+        if (!hitName && !hitClass && !hitSeat && !hitSport) return false;
+      }
+      return true;
+    });
+
+    // 2. 篩選範圍內之在籍學生 (用於計算各生總表與班級參與率)
+    const scopedStudents = allStudents.filter(s => {
+      if (meta.classFilter !== 'all' && s.gradeClass !== meta.classFilter) return false;
+      if (meta.keyword) {
+        const hitName = (s.name || '').toLowerCase().includes(meta.keyword);
+        const hitClass = (s.gradeClass || '').toLowerCase().includes(meta.keyword);
+        const hitSeat = (s.seatNo || '').toLowerCase().includes(meta.keyword);
+        const hasMatchingLog = filteredLogs.some(l => l.userId === s.id || (l.userName === s.name && l.gradeClass === s.gradeClass));
+        if (!hitName && !hitClass && !hitSeat && !hasMatchingLog) return false;
+      }
+      return true;
+    });
+
+    // 3. 依學生彙整區間統計
+    const studentSummaries = scopedStudents.map(s => {
+      const sLogs = filteredLogs.filter(l =>
+        (l.userId && l.userId === s.id) ||
+        (l.userName === s.name && l.gradeClass === s.gradeClass)
+      );
+      const totalMins = sLogs.reduce((acc, l) => acc + (Number(l.durationMins) || 0), 0);
+      const activeDays = new Set(sLogs.map(l => l.date).filter(Boolean)).size;
+      const sportCounts = {};
+      sLogs.forEach(l => {
+        const sp = l.sportName || '運動';
+        sportCounts[sp] = (sportCounts[sp] || 0) + 1;
+      });
+      const topSport = Object.keys(sportCounts).sort((a, b) => sportCounts[b] - sportCounts[a])[0] || '—';
+
+      return {
+        id: s.id,
+        gradeClass: s.gradeClass || '未分類',
+        seatNo: s.seatNo || '',
+        name: s.name,
+        isActive: sLogs.length > 0,
+        activeDays,
+        logCount: sLogs.length,
+        totalMins,
+        topSport
+      };
+    });
+
+    // 補入可能存在於雲端紀錄但尚未在學生名單內的人員 (例如師長打卡或外部新增者)
+    const knownKeys = new Set(studentSummaries.map(s => `${s.name}__${s.gradeClass}`));
+    const extraLogGroups = new Map();
+    filteredLogs.forEach(l => {
+      const key = `${l.userName}__${l.gradeClass}`;
+      if (knownKeys.has(key)) return;
+      if (!extraLogGroups.has(key)) extraLogGroups.set(key, []);
+      extraLogGroups.get(key).push(l);
+    });
+    extraLogGroups.forEach((logs, key) => {
+      const first = logs[0];
+      const totalMins = logs.reduce((acc, l) => acc + (Number(l.durationMins) || 0), 0);
+      const activeDays = new Set(logs.map(l => l.date).filter(Boolean)).size;
+      studentSummaries.push({
+        id: first.userId || key,
+        gradeClass: first.gradeClass || '其他',
+        seatNo: first.seatNo || '',
+        name: first.userName,
+        isActive: true,
+        activeDays,
+        logCount: logs.length,
+        totalMins,
+        topSport: first.sportName || '運動'
+      });
+    });
+
+    // 4. 依班級彙整統計
+    const classMap = new Map();
+    const ensureClassBucket = (clsName) => {
+      if (!classMap.has(clsName)) {
+        classMap.set(clsName, {
+          gradeClass: clsName,
+          totalStudents: 0,
+          activeStudents: 0,
+          logCount: 0,
+          totalMins: 0
+        });
+      }
+      return classMap.get(clsName);
+    };
+
+    studentSummaries.forEach(s => {
+      const bucket = ensureClassBucket(s.gradeClass);
+      bucket.totalStudents += 1;
+      if (s.isActive) bucket.activeStudents += 1;
+      bucket.logCount += s.logCount;
+      bucket.totalMins += s.totalMins;
+    });
+
+    const classSummaries = Array.from(classMap.values()).sort((a, b) => {
+      const gDiff = getGradeOrderScore(a.gradeClass) - getGradeOrderScore(b.gradeClass);
+      if (gDiff !== 0) return gDiff;
+      return a.gradeClass.localeCompare(b.gradeClass, 'zh-Hant');
+    });
+
+    const totalMins = filteredLogs.reduce((acc, l) => acc + (Number(l.durationMins) || 0), 0);
+    const totalLogs = filteredLogs.length;
+    const totalScopedStudents = studentSummaries.length;
+    const activeStudentsCount = studentSummaries.filter(s => s.isActive).length;
+    const participationRate = totalScopedStudents > 0 ? Math.round((activeStudentsCount / totalScopedStudents) * 100) : 0;
+    const avgMinsPerParticipant = activeStudentsCount > 0 ? (totalMins / activeStudentsCount).toFixed(1) : '0';
+
+    return {
+      meta,
+      allStudents,
+      filteredLogs,
+      studentSummaries,
+      classSummaries,
+      totals: {
+        totalMins,
+        totalLogs,
+        totalScopedStudents,
+        activeStudentsCount,
+        participationRate,
+        avgMinsPerParticipant
+      }
+    };
+  }
+
+  function renderSchoolReport() {
+    const section = document.getElementById('school-report-section');
+    if (!section) return;
+
+    // 填充班級篩選選單 (保留使用者目前選擇)
+    const classSelect = document.getElementById('report-class-filter');
+    if (classSelect) {
+      const prevVal = classSelect.value || 'all';
+      const students = (storageManager.users || []).filter(u => u.role === 'student');
+      const classSet = Array.from(new Set(students.map(s => s.gradeClass).filter(Boolean))).sort((a, b) => {
+        const gDiff = getGradeOrderScore(a) - getGradeOrderScore(b);
+        return gDiff !== 0 ? gDiff : a.localeCompare(b, 'zh-Hant');
+      });
+      classSelect.innerHTML = '<option value="all">🏫 全部班級</option>' +
+        classSet.map(c => `<option value="${c}" ${c === prevVal ? 'selected' : ''}>${c}</option>`).join('');
+    }
+
+    const data = computeSchoolReportData();
+    const { meta, filteredLogs, studentSummaries, classSummaries, totals } = data;
+
+    // 副標題與 4 指標卡
+    const subtitleEl = document.getElementById('report-range-subtitle');
+    if (subtitleEl) {
+      const clsTag = meta.classFilter === 'all' ? '全校各班' : meta.classFilter;
+      subtitleEl.textContent = `${meta.rangeLabel} · 範圍：${clsTag}（點選上方可切換單日／區間或一鍵匯出 Excel）`;
+    }
+
+    const kpiMins = document.getElementById('report-kpi-total-mins');
+    const kpiLogs = document.getElementById('report-kpi-total-logs');
+    const kpiPart = document.getElementById('report-kpi-participants');
+    const kpiAvg = document.getElementById('report-kpi-avg-mins');
+    const detailsCountEl = document.getElementById('report-details-count');
+
+    if (kpiMins) kpiMins.textContent = `${totals.totalMins.toLocaleString()} 分鐘`;
+    if (kpiLogs) kpiLogs.textContent = `${totals.totalLogs.toLocaleString()} 筆`;
+    if (kpiPart) kpiPart.textContent = `${totals.activeStudentsCount} / ${totals.totalScopedStudents} 人 (${totals.participationRate}%)`;
+    if (kpiAvg) kpiAvg.textContent = `${totals.avgMinsPerParticipant} 分鐘`;
+    if (detailsCountEl) detailsCountEl.textContent = totals.totalLogs;
+
+    // 視角 1：各班統計排行
+    const classesTbody = document.getElementById('report-classes-tbody');
+    if (classesTbody) {
+      if (classSummaries.length === 0) {
+        classesTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-subtle);">此條件下尚無班級資料 🍃</td></tr>';
+      } else {
+        const rowsHtml = classSummaries.map(c => {
+          const rate = c.totalStudents > 0 ? Math.round((c.activeStudents / c.totalStudents) * 100) : 0;
+          const classAvg = c.totalStudents > 0 ? (c.totalMins / c.totalStudents).toFixed(1) : '0.0';
+          return `
+            <tr>
+              <td><strong>${c.gradeClass}</strong></td>
+              <td>${c.totalStudents} 人</td>
+              <td><strong style="color:#2D6A4F;">${c.activeStudents} 人</strong></td>
+              <td>
+                <div class="report-rate-bar-wrap">
+                  <div class="report-rate-track"><div class="report-rate-fill" style="width:${rate}%"></div></div>
+                  <span style="font-weight:800; font-size:12px;">${rate}%</span>
+                </div>
+              </td>
+              <td>${c.logCount} 次</td>
+              <td><strong style="color:var(--sakura-pink);">${c.totalMins.toLocaleString()} 分</strong></td>
+              <td>${classAvg} 分</td>
+            </tr>
+          `;
+        }).join('');
+
+        const schoolAvgAll = totals.totalScopedStudents > 0 ? (totals.totalMins / totals.totalScopedStudents).toFixed(1) : '0.0';
+        const totalRowHtml = `
+          <tr style="background:#FFF0F5; font-weight:800;">
+            <td>🏫 全校合計</td>
+            <td>${totals.totalScopedStudents} 人</td>
+            <td style="color:#2D6A4F;">${totals.activeStudentsCount} 人</td>
+            <td>${totals.participationRate}%</td>
+            <td>${totals.totalLogs} 次</td>
+            <td style="color:var(--sakura-pink);">${totals.totalMins.toLocaleString()} 分</td>
+            <td>${schoolAvgAll} 分</td>
+          </tr>
+        `;
+        classesTbody.innerHTML = rowsHtml + totalRowHtml;
+      }
+    }
+
+    // 視角 2：各生區間總紀錄
+    const studentsTbody = document.getElementById('report-students-tbody');
+    if (studentsTbody) {
+      if (studentSummaries.length === 0) {
+        studentsTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-subtle);">找不到符合條件的學生 🍃</td></tr>';
+      } else {
+        studentsTbody.innerHTML = studentSummaries.map(s => `
+          <tr>
+            <td>${s.gradeClass}</td>
+            <td>${s.seatNo ? `${s.seatNo}號` : '—'}</td>
+            <td><strong>${s.name}</strong></td>
+            <td>
+              <span class="report-status-chip ${s.isActive ? 'is-active' : 'is-idle'}">
+                ${s.isActive ? '✅ 已運動' : '⚪ 尚未打卡'}
+              </span>
+            </td>
+            <td>${s.activeDays} 天</td>
+            <td>${s.logCount} 次</td>
+            <td><strong style="color:${s.totalMins > 0 ? 'var(--sakura-pink)' : 'var(--text-subtle)'};">${s.totalMins} 分</strong></td>
+            <td>${s.topSport}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // 視角 3：逐筆打卡明細
+    const detailsTbody = document.getElementById('report-details-tbody');
+    if (detailsTbody) {
+      if (filteredLogs.length === 0) {
+        detailsTbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:26px; color:var(--text-subtle);">此日期區間目前尚無運動打卡紀錄 ✨（可切換「最近 7 天」或「全部累積」檢視歷史資料）</td></tr>';
+      } else {
+        detailsTbody.innerHTML = filteredLogs.map(l => `
+          <tr>
+            <td><strong>${l.date}</strong></td>
+            <td>${l.gradeClass}</td>
+            <td>${l.seatNo ? `${l.seatNo}號` : '—'}</td>
+            <td><strong>${l.userName}</strong></td>
+            <td>${l.sportName}</td>
+            <td><strong style="color:var(--sakura-pink);">${l.durationMins} 分</strong></td>
+            <td>${getExertionLabel(l.exertion)}</td>
+            <td>${l.isMuscleBone ? '💪 是' : '—'}</td>
+            <td><span style="color:var(--lavender-violet); font-weight:800;">+${l.dailyFinalExp || 0} EXP</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // 底部資料同步來源狀態
+    const footerEl = document.getElementById('report-sync-footer');
+    if (footerEl) {
+      const cloudCount = Array.isArray(storageManager.cloudLogs) ? storageManager.cloudLogs.length : 0;
+      const syncText = storageManager.cloudConnected
+        ? `☁️ 已連線 Google 試算表（雲端已載入 ${cloudCount} 筆全校打卡紀錄）`
+        : '💾 目前顯示本機累積紀錄（點擊上方「🔄 同步雲端紀錄」可抓回試算表最新跨裝置資料）';
+      footerEl.textContent = `${syncText} ｜ 點選「匯出 Excel」即可直接用 Microsoft Excel 開啟不亂碼。`;
+    }
+  }
+
+  /**
+   * 產生 UTF-8 BOM CSV 並觸發下載 (Microsoft Excel 開啟中文 100% 不亂碼)
+   */
+  function downloadExcelCsv(filename, rows) {
+    const escapeCell = (val) => {
+      const str = String(val === null || val === undefined ? '' : val);
+      if (/[",\r\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    };
+    const csvLines = rows.map(row => row.map(escapeCell).join(',')).join('\r\n');
+    const bomCsv = '\uFEFF' + csvLines;
+    const blob = new Blob([bomCsv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(() => {
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }, 200);
+  }
+
+  function exportSchoolReportSummaryExcel() {
+    const { meta, studentSummaries, classSummaries, totals } = computeSchoolReportData();
+    const rows = [
+      ['新北市雙溪區上林國小 · 全校運動紀錄區間統計總表'],
+      ['統計區間', meta.rangeLabel, '篩選班級', meta.classFilter === 'all' ? '全部班級' : meta.classFilter, '匯出時間', new Date().toLocaleString('zh-TW')],
+      ['全校總運動分鐘數', totals.totalMins, '總打卡筆數', totals.totalLogs, '參與人數 / 參與率', `${totals.activeStudentsCount}/${totals.totalScopedStudents}人 (${totals.participationRate}%)`],
+      [],
+      ['【一、各班運動統計排行】'],
+      ['班級', '在籍人數', '有運動人數', '班級參與率', '打卡次數', '累積總分鐘數', '全班人均分鐘'],
+      ...classSummaries.map(c => {
+        const rate = c.totalStudents > 0 ? Math.round((c.activeStudents / c.totalStudents) * 100) + '%' : '0%';
+        const avg = c.totalStudents > 0 ? (c.totalMins / c.totalStudents).toFixed(1) : '0.0';
+        return [c.gradeClass, c.totalStudents, c.activeStudents, rate, c.logCount, c.totalMins, avg];
+      }),
+      [],
+      ['【二、各生區間運動總紀錄】'],
+      ['班級', '座號', '學生姓名', '運動狀態', '活動天數', '打卡次數', '累積總分鐘數', '最常進行項目'],
+      ...studentSummaries.map(s => [
+        s.gradeClass,
+        s.seatNo ? `${s.seatNo}號` : '',
+        s.name,
+        s.isActive ? '已運動' : '尚未打卡',
+        s.activeDays,
+        s.logCount,
+        s.totalMins,
+        s.topSport
+      ])
+    ];
+    downloadExcelCsv(`上林國小_全校運動總表_${meta.fileTag}.csv`, rows);
+  }
+
+  function exportSchoolReportDetailsExcel() {
+    const { meta, filteredLogs, totals } = computeSchoolReportData();
+    const rows = [
+      ['新北市雙溪區上林國小 · 全校運動打卡逐筆明細表'],
+      ['統計區間', meta.rangeLabel, '總筆數', totals.totalLogs, '總分鐘數', totals.totalMins],
+      [],
+      ['日期', '紀錄時間', '班級', '座號', '學生姓名', '運動項目', '運動時間(分鐘)', '喘度強度', '肌力骨骼強化', '獲得EXP'],
+      ...filteredLogs.map(l => [
+        l.date,
+        l.timestamp || l.date,
+        l.gradeClass,
+        l.seatNo ? `${l.seatNo}號` : '',
+        l.userName,
+        l.sportName,
+        l.durationMins,
+        getExertionLabel(l.exertion),
+        l.isMuscleBone ? '是' : '否',
+        l.dailyFinalExp || 0
+      ])
+    ];
+    downloadExcelCsv(`上林國小_全校運動明細_${meta.fileTag}.csv`, rows);
   }
 
   function renderHealthDashboard() {
@@ -8438,8 +9537,10 @@ function bootShanglinApp() {
     const treeStageName = document.getElementById('tree-stage-name');
     const treeStageDesc = document.getElementById('tree-stage-desc');
     const treeMvpaText = document.getElementById('tree-mvpa-indicator');
+    const reportSection = document.getElementById('school-report-section');
 
     if (currentHealthScope === 'personal') {
+      if (reportSection) reportSection.style.display = 'none';
       // 個人指標
       const indicators = ShanglinAlgorithm.calculateHealthIndicators(student.logs || [], student.currentWeekKey);
       const treeStage = ShanglinAlgorithm.getLifeTreeStage(indicators.totalMvpaMins);
@@ -8461,6 +9562,7 @@ function bootShanglinApp() {
       updateTreeMilestones(treeStage.level, false);
 
     } else {
+      if (reportSection) reportSection.style.display = 'block';
       // 全校/班級匯總大數據
       const aggregate = storageManager.getSchoolAggregateMetrics();
       const treeStage = aggregate.schoolTreeStage;
@@ -8470,6 +9572,9 @@ function bootShanglinApp() {
       document.getElementById('kpi-days-60min').textContent = aggregate.totalDaysActive;
       document.getElementById('kpi-muscle-days').textContent = aggregate.totalExerciseSessions;
       document.getElementById('kpi-diversity-count').textContent = '13 種全部';
+
+      // 渲染全校每日／區間運動紀錄統計報表
+      renderSchoolReport();
 
       // 渲染全校生命樹 (每階段應達 4,500 分鐘)
       if (treeContainer) {
@@ -9236,8 +10341,6 @@ function bootShanglinApp() {
       });
     }
   }
-
-  let currentRosterGradeFilter = 'all';
 
   /**
    * 切換「學生名單 / 新增名單」彈窗分頁
